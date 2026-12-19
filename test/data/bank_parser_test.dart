@@ -49,15 +49,15 @@ void main() {
   });
 
   test('accepts optional explanations on questions and options', () {
+    final question0 = questionJson('demo-0001', explanation: null);
+    final firstOption =
+        (question0['options']! as List<Map<String, Object?>>).first;
+    firstOption['explanation'] = 'Why a is right.';
     final json = bankJson(
       topics: {
-        'demo.t': [questionJson('demo-0001', explanation: null)],
+        'demo.t': [question0],
       },
     );
-    final options =
-        ((json['topics']! as List).single as Map)['questions'] as List;
-    ((options.single as Map)['options'] as List).first['explanation'] =
-        'Why a is right.';
 
     final question = parse(json).questions.single;
     expect(question.explanation, isNull);
