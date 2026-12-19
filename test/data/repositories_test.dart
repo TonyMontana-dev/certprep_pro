@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:certprep_pro/src/data/content/bank_sync.dart';
 import 'package:certprep_pro/src/data/db/app_database.dart';
 import 'package:certprep_pro/src/data/repositories/drift_repositories.dart';
@@ -63,14 +65,30 @@ void main() {
 
     test('picks distinct random questions within the scope', () async {
       final repo = DriftQuestionRepository(db);
-      final picked = await repo.randomQuestions((
-        courseId: 'demo',
-        topicId: null,
-      ), count: 10);
+      final picked = await repo.randomQuestions(
+        (courseId: 'demo', topicId: null),
+        count: 10,
+        random: Random(1),
+      );
       expect(picked, hasLength(3));
       expect(picked.map((q) => q.id).toSet(), hasLength(3));
       expect(picked.every((q) => q.id.startsWith('demo-')), isTrue);
       expect(picked.every((q) => q.options.length == 4), isTrue);
+    });
+
+    test('random picks honour the count and are reproducible', () async {
+      final repo = DriftQuestionRepository(db);
+      Future<List<String>> pick(int seed) async => [
+        for (final q in await repo.randomQuestions(
+          (courseId: 'demo', topicId: null),
+          count: 2,
+          random: Random(seed),
+        ))
+          q.id,
+      ];
+      final first = await pick(5);
+      expect(first, hasLength(2));
+      expect(await pick(5), first);
     });
   });
 

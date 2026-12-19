@@ -52,17 +52,19 @@ final class QuizController extends AsyncNotifier<QuizViewState> {
   @override
   Future<QuizViewState> build() async {
     final questions = ref.read(questionRepositoryProvider);
+    final random = ref.read(randomProvider);
     final (:scope, :mode) = request;
     final picked = switch (mode) {
       StudyMode.practice => await questions.questions(scope),
       StudyMode.quick => await questions.randomQuestions(
         scope,
         count: quickQuizLength,
+        random: random,
       ),
     };
     if (picked.isEmpty) throw const NoQuestionsException();
 
-    final quiz = QuizState.start(picked, random: ref.read(randomProvider));
+    final quiz = QuizState.start(picked, random: random);
     final now = ref.read(clockProvider)();
     final sessionId = await ref
         .read(progressRepositoryProvider)

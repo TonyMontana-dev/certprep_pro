@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:drift/drift.dart';
 
 import '../../domain/catalog.dart';
@@ -108,9 +110,12 @@ final class DriftQuestionRepository implements QuestionRepository {
   Future<List<Question>> randomQuestions(
     StudyScope scope, {
     required int count,
+    required Random random,
   }) async {
     if (count <= 0) return const [];
-    final ids =
+    // Shuffle only the ids, then load the picked questions. Using [random]
+    // rather than SQLite's random() keeps all randomness injectable.
+    final query =
         _db.selectOnly(_db.questions).join([
             innerJoin(
               _db.topics,
@@ -119,15 +124,15 @@ final class DriftQuestionRepository implements QuestionRepository {
           ])
           ..addColumns([_db.questions.id])
           ..where(_scopeFilter(scope))
-          ..orderBy([OrderingTerm.random()])
-          ..limit(count);
-    final picked = [for (final r in await ids.get()) r.read(_db.questions.id)!];
+          ..orderBy([OrderingTerm.asc(_db.questions.id)]);
+    final ids = [for (final r in await query.get()) r.read(_db.questions.id)!]
+      ..shuffle(random);
+    final picked = ids.take(count).toList();
     if (picked.isEmpty) return const [];
     final rows = await (_db.select(
       _db.questions,
     )..where((q) => q.id.isIn(picked))).get();
     final byId = {for (final r in rows) r.id: r};
-    // Keep the random order chosen by SQLite.
     return _withOptions([for (final id in picked) byId[id]!]);
   }
 

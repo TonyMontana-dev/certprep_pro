@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'catalog.dart';
 import 'progress.dart';
 
@@ -18,10 +20,11 @@ abstract interface class QuestionRepository {
   /// All questions in [scope], in authored order.
   Future<List<Question>> questions(StudyScope scope);
 
-  /// Up to [count] questions picked at random from [scope].
+  /// Up to [count] distinct questions picked from [scope] using [random].
   Future<List<Question>> randomQuestions(
     StudyScope scope, {
     required int count,
+    required Random random,
   });
 }
 

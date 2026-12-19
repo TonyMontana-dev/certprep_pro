@@ -98,10 +98,17 @@ void main() {
       await tester.tap(option);
       await tester.pumpAndSettle();
 
-      expect(
-        find.textContaining(RegExp(r'^(Correct|Incorrect\. The correct)')),
-        findsOneWidget,
+      // The feedback follows the options in a lazily built list; with long
+      // options it starts off-screen, so scroll to it.
+      final feedback = find.textContaining(
+        RegExp(r'^(Correct|Incorrect\. The correct)'),
       );
+      await tester.scrollUntilVisible(
+        feedback,
+        100,
+        scrollable: find.byType(Scrollable).last,
+      );
+      expect(feedback, findsOneWidget);
       await tester.tap(find.text(button));
       await tester.pumpAndSettle();
     }
