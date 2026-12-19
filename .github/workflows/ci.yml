@@ -35,7 +35,7 @@ jobs:
       - name: Install dependencies (exactly as locked)
         run: flutter pub get --enforce-lockfile
       - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test
+        run: dart format --output=none --set-exit-if-changed lib test tool
       - name: Analyze
         run: flutter analyze
       - name: Check generated code is up to date
@@ -44,6 +44,8 @@ jobs:
           git diff --exit-code
       - name: Test
         run: flutter test
+      - name: Validate bundled question banks
+        run: dart run tool/validate_bank.dart assets/banks/*
 
   android:
     name: Build Android (debug)
