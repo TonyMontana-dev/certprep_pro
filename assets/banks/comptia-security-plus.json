@@ -1,0 +1,394 @@
+{
+  "formatVersion": 2,
+  "track": {
+    "id": "certifications",
+    "title": "Certifications"
+  },
+  "course": {
+    "id": "comptia-security-plus",
+    "title": "CompTIA Security+"
+  },
+  "topics": [
+    {
+      "id": "comptia-security-plus.threats-attacks-vulnerabilities",
+      "title": "Threats, Attacks and Vulnerabilities",
+      "questions": [
+        {
+          "id": "comptia-security-plus-0001",
+          "stem": "Which of the following is a type of social engineering attack?",
+          "explanation": "Phishing is a common social engineering method where attackers trick users into revealing sensitive information.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Phishing",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "SQL Injection",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "DDoS",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Man-in-the-middle",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0002",
+          "stem": "Which malware type demands payment to restore access?",
+          "explanation": "Ransomware encrypts files and demands payment to restore access.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Trojan",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Rootkit",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Ransomware",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "Spyware",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0003",
+          "stem": "What is a zero-day vulnerability?",
+          "explanation": "A zero-day vulnerability is a flaw that is exploited before the vendor has released a patch.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A known vulnerability with a patch",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "An unpatched vulnerability",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "A vulnerability in legacy systems",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "A vulnerability in open-source software",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comptia-security-plus.architecture-design",
+      "title": "Architecture and Design",
+      "questions": [
+        {
+          "id": "comptia-security-plus-0004",
+          "stem": "What is the purpose of a DMZ in network architecture?",
+          "explanation": "A DMZ (Demilitarized Zone) is used to add an additional layer of security to an organization's local area network (LAN).",
+          "options": [
+            {
+              "id": "a",
+              "text": "To isolate internal networks from external threats",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "To provide high-speed internet access",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "To store sensitive data",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To manage user authentication",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0005",
+          "stem": "What is the purpose of network segmentation?",
+          "explanation": "Network segmentation improves security and performance by dividing a network into smaller, manageable sections.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To increase network speed",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To improve security and performance",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To simplify network management",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To eliminate the need for firewalls",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comptia-security-plus.implementation",
+      "title": "Implementation",
+      "questions": [
+        {
+          "id": "comptia-security-plus-0006",
+          "stem": "What is the purpose of a VPN?",
+          "explanation": "A VPN (Virtual Private Network) encrypts internet traffic and masks the user's IP address.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To improve internet speed",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To encrypt internet traffic",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To bypass firewalls",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To manage user authentication",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comptia-security-plus.operations-incident-response",
+      "title": "Operations and Incident Response",
+      "questions": [
+        {
+          "id": "comptia-security-plus-0007",
+          "stem": "What is the first step in incident response?",
+          "explanation": "The first step is to prepare for potential incidents.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Contain the incident",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Identify the incident",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Prepare for incidents",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "Recover from the incident",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0008",
+          "stem": "What is the purpose of a security incident report?",
+          "explanation": "A security incident report documents the details of a security incident for analysis and future prevention.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To improve system performance",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To document security incidents",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor network traffic",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0009",
+          "stem": "What is the purpose of a security operations center (SOC)?",
+          "explanation": "A SOC monitors and analyzes an organization's security posture on an ongoing basis.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To monitor and analyze security events",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To improve system performance",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To store sensitive data",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comptia-security-plus.governance-risk-compliance",
+      "title": "Governance, Risk and Compliance",
+      "questions": [
+        {
+          "id": "comptia-security-plus-0010",
+          "stem": "What is the purpose of risk assessment?",
+          "explanation": "Risk assessment identifies and evaluates risks to an organization's assets.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To eliminate all risks",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To identify and evaluate risks",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor network traffic",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0011",
+          "stem": "What is the purpose of compliance audits?",
+          "explanation": "Compliance audits ensure that an organization adheres to regulatory requirements and internal policies.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To improve system performance",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To ensure adherence to regulations",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor network traffic",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0012",
+          "stem": "What is the purpose of a business continuity plan?",
+          "explanation": "A business continuity plan outlines procedures to ensure critical business functions continue during and after a disaster.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To eliminate all risks",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To ensure business functions continue",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor network traffic",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "comptia-security-plus-0013",
+          "stem": "What is the purpose of data classification?",
+          "explanation": "Data classification categorizes data based on its sensitivity and the impact of its disclosure.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To improve system performance",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To categorize data based on sensitivity",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage user access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor network traffic",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
