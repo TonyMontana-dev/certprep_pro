@@ -826,6 +826,21 @@ class $QuestionsTable extends Questions
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _isDraftMeta = const VerificationMeta(
+    'isDraft',
+  );
+  @override
+  late final GeneratedColumn<bool> isDraft = GeneratedColumn<bool>(
+    'is_draft',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_draft" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
   static const VerificationMeta _positionMeta = const VerificationMeta(
     'position',
   );
@@ -843,6 +858,7 @@ class $QuestionsTable extends Questions
     topicId,
     stem,
     explanation,
+    isDraft,
     position,
   ];
   @override
@@ -887,6 +903,12 @@ class $QuestionsTable extends Questions
         ),
       );
     }
+    if (data.containsKey('is_draft')) {
+      context.handle(
+        _isDraftMeta,
+        isDraft.isAcceptableOrUnknown(data['is_draft']!, _isDraftMeta),
+      );
+    }
     if (data.containsKey('position')) {
       context.handle(
         _positionMeta,
@@ -920,6 +942,10 @@ class $QuestionsTable extends Questions
         DriftSqlType.string,
         data['${effectivePrefix}explanation'],
       ),
+      isDraft: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}is_draft'],
+      )!,
       position: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}position'],
@@ -939,6 +965,9 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
   final String stem;
   final String? explanation;
 
+  /// Written but not yet reviewed by a person (added in schema 2).
+  final bool isDraft;
+
   /// Authored order within the course.
   final int position;
   const QuestionRow({
@@ -946,6 +975,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
     required this.topicId,
     required this.stem,
     this.explanation,
+    required this.isDraft,
     required this.position,
   });
   @override
@@ -957,6 +987,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
     if (!nullToAbsent || explanation != null) {
       map['explanation'] = Variable<String>(explanation);
     }
+    map['is_draft'] = Variable<bool>(isDraft);
     map['position'] = Variable<int>(position);
     return map;
   }
@@ -969,6 +1000,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
       explanation: explanation == null && nullToAbsent
           ? const Value.absent()
           : Value(explanation),
+      isDraft: Value(isDraft),
       position: Value(position),
     );
   }
@@ -983,6 +1015,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
       topicId: serializer.fromJson<String>(json['topicId']),
       stem: serializer.fromJson<String>(json['stem']),
       explanation: serializer.fromJson<String?>(json['explanation']),
+      isDraft: serializer.fromJson<bool>(json['isDraft']),
       position: serializer.fromJson<int>(json['position']),
     );
   }
@@ -994,6 +1027,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
       'topicId': serializer.toJson<String>(topicId),
       'stem': serializer.toJson<String>(stem),
       'explanation': serializer.toJson<String?>(explanation),
+      'isDraft': serializer.toJson<bool>(isDraft),
       'position': serializer.toJson<int>(position),
     };
   }
@@ -1003,12 +1037,14 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
     String? topicId,
     String? stem,
     Value<String?> explanation = const Value.absent(),
+    bool? isDraft,
     int? position,
   }) => QuestionRow(
     id: id ?? this.id,
     topicId: topicId ?? this.topicId,
     stem: stem ?? this.stem,
     explanation: explanation.present ? explanation.value : this.explanation,
+    isDraft: isDraft ?? this.isDraft,
     position: position ?? this.position,
   );
   QuestionRow copyWithCompanion(QuestionsCompanion data) {
@@ -1019,6 +1055,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
       explanation: data.explanation.present
           ? data.explanation.value
           : this.explanation,
+      isDraft: data.isDraft.present ? data.isDraft.value : this.isDraft,
       position: data.position.present ? data.position.value : this.position,
     );
   }
@@ -1030,13 +1067,15 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
           ..write('topicId: $topicId, ')
           ..write('stem: $stem, ')
           ..write('explanation: $explanation, ')
+          ..write('isDraft: $isDraft, ')
           ..write('position: $position')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, topicId, stem, explanation, position);
+  int get hashCode =>
+      Object.hash(id, topicId, stem, explanation, isDraft, position);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -1045,6 +1084,7 @@ class QuestionRow extends DataClass implements Insertable<QuestionRow> {
           other.topicId == this.topicId &&
           other.stem == this.stem &&
           other.explanation == this.explanation &&
+          other.isDraft == this.isDraft &&
           other.position == this.position);
 }
 
@@ -1053,6 +1093,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
   final Value<String> topicId;
   final Value<String> stem;
   final Value<String?> explanation;
+  final Value<bool> isDraft;
   final Value<int> position;
   final Value<int> rowid;
   const QuestionsCompanion({
@@ -1060,6 +1101,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
     this.topicId = const Value.absent(),
     this.stem = const Value.absent(),
     this.explanation = const Value.absent(),
+    this.isDraft = const Value.absent(),
     this.position = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1068,6 +1110,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
     required String topicId,
     required String stem,
     this.explanation = const Value.absent(),
+    this.isDraft = const Value.absent(),
     required int position,
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1079,6 +1122,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
     Expression<String>? topicId,
     Expression<String>? stem,
     Expression<String>? explanation,
+    Expression<bool>? isDraft,
     Expression<int>? position,
     Expression<int>? rowid,
   }) {
@@ -1087,6 +1131,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
       if (topicId != null) 'topic_id': topicId,
       if (stem != null) 'stem': stem,
       if (explanation != null) 'explanation': explanation,
+      if (isDraft != null) 'is_draft': isDraft,
       if (position != null) 'position': position,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1097,6 +1142,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
     Value<String>? topicId,
     Value<String>? stem,
     Value<String?>? explanation,
+    Value<bool>? isDraft,
     Value<int>? position,
     Value<int>? rowid,
   }) {
@@ -1105,6 +1151,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
       topicId: topicId ?? this.topicId,
       stem: stem ?? this.stem,
       explanation: explanation ?? this.explanation,
+      isDraft: isDraft ?? this.isDraft,
       position: position ?? this.position,
       rowid: rowid ?? this.rowid,
     );
@@ -1125,6 +1172,9 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
     if (explanation.present) {
       map['explanation'] = Variable<String>(explanation.value);
     }
+    if (isDraft.present) {
+      map['is_draft'] = Variable<bool>(isDraft.value);
+    }
     if (position.present) {
       map['position'] = Variable<int>(position.value);
     }
@@ -1141,6 +1191,7 @@ class QuestionsCompanion extends UpdateCompanion<QuestionRow> {
           ..write('topicId: $topicId, ')
           ..write('stem: $stem, ')
           ..write('explanation: $explanation, ')
+          ..write('isDraft: $isDraft, ')
           ..write('position: $position, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -1621,8 +1672,35 @@ class $BankSourcesTable extends BankSources
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _originMeta = const VerificationMeta('origin');
   @override
-  List<GeneratedColumn> get $columns => [courseId, contentHash, importedAt];
+  late final GeneratedColumn<String> origin = GeneratedColumn<String>(
+    'origin',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('bundled'),
+  );
+  static const VerificationMeta _sourceNameMeta = const VerificationMeta(
+    'sourceName',
+  );
+  @override
+  late final GeneratedColumn<String> sourceName = GeneratedColumn<String>(
+    'source_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    courseId,
+    contentHash,
+    importedAt,
+    origin,
+    sourceName,
+  ];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
@@ -1662,6 +1740,18 @@ class $BankSourcesTable extends BankSources
     } else if (isInserting) {
       context.missing(_importedAtMeta);
     }
+    if (data.containsKey('origin')) {
+      context.handle(
+        _originMeta,
+        origin.isAcceptableOrUnknown(data['origin']!, _originMeta),
+      );
+    }
+    if (data.containsKey('source_name')) {
+      context.handle(
+        _sourceNameMeta,
+        sourceName.isAcceptableOrUnknown(data['source_name']!, _sourceNameMeta),
+      );
+    }
     return context;
   }
 
@@ -1683,6 +1773,14 @@ class $BankSourcesTable extends BankSources
         DriftSqlType.dateTime,
         data['${effectivePrefix}imported_at'],
       )!,
+      origin: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}origin'],
+      )!,
+      sourceName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source_name'],
+      ),
     );
   }
 
@@ -1698,10 +1796,18 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
   /// SHA-256 of the bank file; the bank is re-imported when it changes.
   final String contentHash;
   final DateTime importedAt;
+
+  /// A `BankOrigin` name (added in schema 2; banks before it were bundled).
+  final String origin;
+
+  /// File the bank was read from (added in schema 2).
+  final String? sourceName;
   const BankSourceRow({
     required this.courseId,
     required this.contentHash,
     required this.importedAt,
+    required this.origin,
+    this.sourceName,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1709,6 +1815,10 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
     map['course_id'] = Variable<String>(courseId);
     map['content_hash'] = Variable<String>(contentHash);
     map['imported_at'] = Variable<DateTime>(importedAt);
+    map['origin'] = Variable<String>(origin);
+    if (!nullToAbsent || sourceName != null) {
+      map['source_name'] = Variable<String>(sourceName);
+    }
     return map;
   }
 
@@ -1717,6 +1827,10 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
       courseId: Value(courseId),
       contentHash: Value(contentHash),
       importedAt: Value(importedAt),
+      origin: Value(origin),
+      sourceName: sourceName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(sourceName),
     );
   }
 
@@ -1729,6 +1843,8 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
       courseId: serializer.fromJson<String>(json['courseId']),
       contentHash: serializer.fromJson<String>(json['contentHash']),
       importedAt: serializer.fromJson<DateTime>(json['importedAt']),
+      origin: serializer.fromJson<String>(json['origin']),
+      sourceName: serializer.fromJson<String?>(json['sourceName']),
     );
   }
   @override
@@ -1738,6 +1854,8 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
       'courseId': serializer.toJson<String>(courseId),
       'contentHash': serializer.toJson<String>(contentHash),
       'importedAt': serializer.toJson<DateTime>(importedAt),
+      'origin': serializer.toJson<String>(origin),
+      'sourceName': serializer.toJson<String?>(sourceName),
     };
   }
 
@@ -1745,10 +1863,14 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
     String? courseId,
     String? contentHash,
     DateTime? importedAt,
+    String? origin,
+    Value<String?> sourceName = const Value.absent(),
   }) => BankSourceRow(
     courseId: courseId ?? this.courseId,
     contentHash: contentHash ?? this.contentHash,
     importedAt: importedAt ?? this.importedAt,
+    origin: origin ?? this.origin,
+    sourceName: sourceName.present ? sourceName.value : this.sourceName,
   );
   BankSourceRow copyWithCompanion(BankSourcesCompanion data) {
     return BankSourceRow(
@@ -1759,6 +1881,10 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
       importedAt: data.importedAt.present
           ? data.importedAt.value
           : this.importedAt,
+      origin: data.origin.present ? data.origin.value : this.origin,
+      sourceName: data.sourceName.present
+          ? data.sourceName.value
+          : this.sourceName,
     );
   }
 
@@ -1767,37 +1893,48 @@ class BankSourceRow extends DataClass implements Insertable<BankSourceRow> {
     return (StringBuffer('BankSourceRow(')
           ..write('courseId: $courseId, ')
           ..write('contentHash: $contentHash, ')
-          ..write('importedAt: $importedAt')
+          ..write('importedAt: $importedAt, ')
+          ..write('origin: $origin, ')
+          ..write('sourceName: $sourceName')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(courseId, contentHash, importedAt);
+  int get hashCode =>
+      Object.hash(courseId, contentHash, importedAt, origin, sourceName);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       (other is BankSourceRow &&
           other.courseId == this.courseId &&
           other.contentHash == this.contentHash &&
-          other.importedAt == this.importedAt);
+          other.importedAt == this.importedAt &&
+          other.origin == this.origin &&
+          other.sourceName == this.sourceName);
 }
 
 class BankSourcesCompanion extends UpdateCompanion<BankSourceRow> {
   final Value<String> courseId;
   final Value<String> contentHash;
   final Value<DateTime> importedAt;
+  final Value<String> origin;
+  final Value<String?> sourceName;
   final Value<int> rowid;
   const BankSourcesCompanion({
     this.courseId = const Value.absent(),
     this.contentHash = const Value.absent(),
     this.importedAt = const Value.absent(),
+    this.origin = const Value.absent(),
+    this.sourceName = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   BankSourcesCompanion.insert({
     required String courseId,
     required String contentHash,
     required DateTime importedAt,
+    this.origin = const Value.absent(),
+    this.sourceName = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : courseId = Value(courseId),
        contentHash = Value(contentHash),
@@ -1806,12 +1943,16 @@ class BankSourcesCompanion extends UpdateCompanion<BankSourceRow> {
     Expression<String>? courseId,
     Expression<String>? contentHash,
     Expression<DateTime>? importedAt,
+    Expression<String>? origin,
+    Expression<String>? sourceName,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
       if (courseId != null) 'course_id': courseId,
       if (contentHash != null) 'content_hash': contentHash,
       if (importedAt != null) 'imported_at': importedAt,
+      if (origin != null) 'origin': origin,
+      if (sourceName != null) 'source_name': sourceName,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1820,12 +1961,16 @@ class BankSourcesCompanion extends UpdateCompanion<BankSourceRow> {
     Value<String>? courseId,
     Value<String>? contentHash,
     Value<DateTime>? importedAt,
+    Value<String>? origin,
+    Value<String?>? sourceName,
     Value<int>? rowid,
   }) {
     return BankSourcesCompanion(
       courseId: courseId ?? this.courseId,
       contentHash: contentHash ?? this.contentHash,
       importedAt: importedAt ?? this.importedAt,
+      origin: origin ?? this.origin,
+      sourceName: sourceName ?? this.sourceName,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1842,6 +1987,12 @@ class BankSourcesCompanion extends UpdateCompanion<BankSourceRow> {
     if (importedAt.present) {
       map['imported_at'] = Variable<DateTime>(importedAt.value);
     }
+    if (origin.present) {
+      map['origin'] = Variable<String>(origin.value);
+    }
+    if (sourceName.present) {
+      map['source_name'] = Variable<String>(sourceName.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1854,6 +2005,8 @@ class BankSourcesCompanion extends UpdateCompanion<BankSourceRow> {
           ..write('courseId: $courseId, ')
           ..write('contentHash: $contentHash, ')
           ..write('importedAt: $importedAt, ')
+          ..write('origin: $origin, ')
+          ..write('sourceName: $sourceName, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();

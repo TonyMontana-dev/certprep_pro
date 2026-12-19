@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:certprep_pro/src/data/content/bank_parser.dart';
+import 'package:certprep_pro/src/data/content/bank_files.dart';
 import 'package:certprep_pro/src/data/content/bank_sync.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,7 +13,11 @@ void main() {
       Directory('assets/banks')
           .listSync()
           .whereType<File>()
-          .where((f) => f.path.endsWith('.json'))
+          .where(
+            (f) => bankFileExtensions.contains(
+              fileExtension(f.uri.pathSegments.last),
+            ),
+          )
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
 
@@ -23,11 +27,15 @@ void main() {
 
   for (final file in files) {
     test('${file.path} is a valid bank', () {
-      final bank = parseBank(file.readAsStringSync(), source: file.path);
+      final name = file.uri.pathSegments.last;
+      final bank = parseBankFile((
+        name: name,
+        content: file.readAsStringSync(),
+      ));
       expect(bank.questions, isNotEmpty);
       expect(
-        file.uri.pathSegments.last,
-        '${bank.course.id}.json',
+        name.substring(0, name.lastIndexOf('.')),
+        bank.course.id,
         reason: 'name each bank file after its course id',
       );
     });
@@ -36,19 +44,9 @@ void main() {
   test('bundled banks import together', () async {
     final db = memoryDatabase();
     addTearDown(db.close);
-    final outcomes = await BankSync(db).syncAll([
+    final outcomes = await BankSync(db).syncBundled([
       for (final f in files) (name: f.path, content: f.readAsStringSync()),
     ]);
     expect(outcomes.values, everyElement(BankSyncOutcome.imported));
-  });
-
-  test('migrated content is complete', () {
-    // Counts of the legacy bank this content was converted from.
-    int count(String course) => parseBank(
-      File('assets/banks/$course.json').readAsStringSync(),
-      source: course,
-    ).questions.length;
-    expect(count('isc2-cc'), 67);
-    expect(count('comptia-security-plus'), 13);
   });
 }

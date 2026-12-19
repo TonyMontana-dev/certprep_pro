@@ -2,6 +2,7 @@ import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'app_database.steps.dart';
 import 'tables.dart';
 
 part 'app_database.g.dart';
@@ -41,11 +42,18 @@ final class AppDatabase extends _$AppDatabase {
   // Every schema change must bump this and add a migration step. Run
   // `dart run drift_dev make-migrations` after changing the schema.
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
     onCreate: (m) => m.createAll(),
+    onUpgrade: stepByStep(
+      from1To2: (m, schema) async {
+        await m.addColumn(schema.questions, schema.questions.isDraft);
+        await m.addColumn(schema.bankSources, schema.bankSources.origin);
+        await m.addColumn(schema.bankSources, schema.bankSources.sourceName);
+      },
+    ),
     beforeOpen: (details) async {
       // SQLite leaves foreign keys off unless asked, per connection.
       await customStatement('PRAGMA foreign_keys = ON');

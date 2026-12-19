@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import '../../domain/banks.dart';
 import '../../domain/catalog.dart';
 
 /// The bank file format this parser reads. See docs/bank-format.md.
@@ -25,21 +26,6 @@ final class ParsedBank {
   final List<Question> questions;
 }
 
-/// Thrown when a bank file is not valid. Lists every problem found, each with
-/// the JSON path where it occurs.
-final class BankFormatException implements Exception {
-  BankFormatException(this.source, List<String> issues)
-    : issues = List.unmodifiable(issues);
-
-  /// File name or other label of the bank that failed.
-  final String source;
-  final List<String> issues;
-
-  @override
-  String toString() =>
-      'Invalid question bank "$source":\n${issues.map((i) => '- $i').join('\n')}';
-}
-
 /// Lowercase ASCII words joined by "-" or ".", e.g. `isc2-cc.network-security`.
 final RegExp _idPattern = RegExp(r'^[a-z0-9]+(?:[-.][a-z0-9]+)*$');
 final RegExp _optionIdPattern = RegExp(r'^[a-z0-9]+$');
@@ -47,28 +33,61 @@ final RegExp _optionIdPattern = RegExp(r'^[a-z0-9]+$');
 const int _minOptions = 2;
 const int _maxOptions = 8;
 
-/// Parses and validates a bank file. Throws [BankFormatException] listing all
+/// Parses and validates a JSON bank. Throws [BankFormatException] listing all
 /// problems if the content is not a valid bank.
-///
-/// Besides the shape of the file, it enforces:
-/// - topic ids start with `<course id>.` and question ids with `<course id>-`,
-///   so ids from different courses can never collide;
-/// - ids are unique within their scope;
-/// - each question has 2–8 options and exactly one correct option;
-/// - unknown keys are errors, so a typo cannot silently drop data.
-ParsedBank parseBank(String content, {required String source}) {
+ParsedBank parseJsonBank(String content, {required String source}) {
   final Object? json;
   try {
     json = jsonDecode(content);
   } on FormatException catch (e) {
     throw BankFormatException(source, ['not valid JSON: ${e.message}']);
   }
+  return parseBankData(json, source: source);
+}
+
+/// Validates decoded bank data (the JSON structure, however it was produced)
+/// and turns it into a [ParsedBank].
+///
+/// Besides the shape of the data, it enforces:
+/// - topic ids start with `<course id>.` and question ids with `<course id>-`,
+///   so ids from different courses can never collide;
+/// - ids are unique within their scope;
+/// - each question has 2–8 options and exactly one correct option;
+/// - unknown keys are errors, so a typo cannot silently drop data.
+ParsedBank parseBankData(Object? json, {required String source}) {
   final parser = _BankParser();
   final bank = parser.parse(json);
   if (parser.issues.isNotEmpty || bank == null) {
     throw BankFormatException(source, parser.issues);
   }
   return bank;
+}
+
+/// Checks that banks loaded together are consistent: each course appears in
+/// one file only, and each track id has one title. Throws
+/// [BankConflictException] otherwise.
+void checkBankSet(Iterable<({String name, ParsedBank bank})> banks) {
+  final courseFiles = <String, String>{};
+  final trackTitles = <String, ({String title, String file})>{};
+  for (final (:name, :bank) in banks) {
+    final previous = courseFiles[bank.course.id];
+    if (previous != null) {
+      throw BankConflictException(
+        'Course "${bank.course.id}" is defined in both "$previous" and "$name".',
+      );
+    }
+    courseFiles[bank.course.id] = name;
+    final track = trackTitles.putIfAbsent(
+      bank.track.id,
+      () => (title: bank.track.title, file: name),
+    );
+    if (track.title != bank.track.title) {
+      throw BankConflictException(
+        'Track "${bank.track.id}" is called "${track.title}" in "${track.file}" '
+        'but "${bank.track.title}" in "$name".',
+      );
+    }
+  }
 }
 
 final class _BankParser {
@@ -175,7 +194,7 @@ final class _BankParser {
       json,
       path,
       required: const {'id', 'stem', 'options'},
-      optional: const {'explanation'},
+      optional: const {'explanation', 'draft'},
     );
     if (map == null) return null;
 
@@ -190,6 +209,12 @@ final class _BankParser {
     final explanation = map.containsKey('explanation')
         ? _text(map['explanation'], '$path.explanation')
         : null;
+    final draft = map['draft'] ?? false;
+    if (draft is! bool) {
+      issues.add(
+        '$path.draft: expected true or false, found ${jsonEncode(draft)}',
+      );
+    }
 
     final optionsJson = _list(map['options'], '$path.options');
     final options = <AnswerOption>[];
@@ -223,6 +248,7 @@ final class _BankParser {
       stem: stem,
       explanation: explanation,
       options: options,
+      isDraft: draft == true,
     );
   }
 

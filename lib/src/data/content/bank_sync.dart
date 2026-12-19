@@ -3,32 +3,25 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:drift/drift.dart';
 
+import '../../domain/banks.dart';
 import '../db/app_database.dart';
+import 'bank_files.dart';
 import 'bank_parser.dart';
 
-/// A bank file's name and raw content.
-typedef BankFile = ({String name, String content});
-
-/// What a sync did to each bank, by course id.
+/// What a sync did to a bank.
 enum BankSyncOutcome { imported, updated, unchanged }
 
-/// Thrown when a set of banks cannot be imported together.
-final class BankSyncException implements Exception {
-  BankSyncException(this.message);
+/// SHA-256 of a bank file's text, used to detect changes.
+String bankHash(String content) =>
+    sha256.convert(utf8.encode(content)).toString();
 
-  final String message;
-
-  @override
-  String toString() => 'BankSyncException: $message';
-}
-
-/// Brings the database in line with a set of bank files.
+/// Brings the database in line with bank files.
 ///
-/// Each bank is imported only when its SHA-256 changed since the last import.
-/// Content rows are upserted by their stable ids, so bookmarks and answer
-/// history stay attached. Topics, questions and options that a new version
-/// removed are deleted. Each bank is applied in one transaction: a failure
-/// leaves the previous version intact.
+/// A bank is written only when its SHA-256 or origin changed since the last
+/// write. Content rows are upserted by their stable ids, so bookmarks and
+/// answer history stay attached. Topics, questions and options that a new
+/// version removed are deleted. Each bank is applied in one transaction: a
+/// failure leaves the previous version intact.
 final class BankSync {
   BankSync(this._db, {DateTime Function()? clock})
     : _clock = clock ?? DateTime.now;
@@ -36,54 +29,55 @@ final class BankSync {
   final AppDatabase _db;
   final DateTime Function() _clock;
 
-  /// Validates all [files] first, then imports the changed ones. Throws
-  /// [BankFormatException] or [BankSyncException] before touching the database
-  /// if any file is invalid.
-  Future<Map<String, BankSyncOutcome>> syncAll(List<BankFile> files) async {
-    final parsed = <({ParsedBank bank, String hash})>[];
-    final courseFiles = <String, String>{};
-    final trackTitles = <String, String>{};
-
-    for (final file in files) {
-      final bank = parseBank(file.content, source: file.name);
-      final previousFile = courseFiles[bank.course.id];
-      if (previousFile != null) {
-        throw BankSyncException(
-          'Course "${bank.course.id}" is defined in both "$previousFile" '
-          'and "${file.name}".',
-        );
-      }
-      courseFiles[bank.course.id] = file.name;
-      final title = trackTitles.putIfAbsent(
-        bank.track.id,
-        () => bank.track.title,
-      );
-      if (title != bank.track.title) {
-        throw BankSyncException(
-          'Track "${bank.track.id}" has two titles: "$title" and '
-          '"${bank.track.title}" (in "${file.name}").',
-        );
-      }
-      parsed.add((
-        bank: bank,
-        hash: sha256.convert(utf8.encode(file.content)).toString(),
-      ));
-    }
+  /// Syncs the banks shipped with the app. Validates all [files] first and
+  /// throws [BankFormatException] or [BankConflictException] before touching
+  /// the database if any is invalid. A bundled bank replaces an imported bank
+  /// for the same course.
+  Future<Map<String, BankSyncOutcome>> syncBundled(List<BankFile> files) async {
+    final parsed = [
+      for (final file in files)
+        (
+          name: file.name,
+          bank: parseBankFile(file),
+          hash: bankHash(file.content),
+        ),
+    ];
+    checkBankSet([for (final p in parsed) (name: p.name, bank: p.bank)]);
 
     final outcomes = <String, BankSyncOutcome>{};
-    for (final (:bank, :hash) in parsed) {
-      outcomes[bank.course.id] = await _sync(bank, hash);
+    for (final (:name, :bank, :hash) in parsed) {
+      outcomes[bank.course.id] = await apply(
+        bank,
+        hash: hash,
+        origin: BankOrigin.bundled,
+        sourceName: name,
+      );
     }
     return outcomes;
   }
 
-  Future<BankSyncOutcome> _sync(ParsedBank bank, String hash) {
+  /// Writes one validated [bank] to the database.
+  Future<BankSyncOutcome> apply(
+    ParsedBank bank, {
+    required String hash,
+    required BankOrigin origin,
+    required String sourceName,
+  }) => _sync(bank, hash, origin, sourceName);
+
+  Future<BankSyncOutcome> _sync(
+    ParsedBank bank,
+    String hash,
+    BankOrigin origin,
+    String sourceName,
+  ) {
     return _db.transaction(() async {
       final courseId = bank.course.id;
       final existing = await (_db.select(
         _db.bankSources,
       )..where((s) => s.courseId.equals(courseId))).getSingleOrNull();
-      if (existing?.contentHash == hash) return BankSyncOutcome.unchanged;
+      if (existing?.contentHash == hash && existing?.origin == origin.name) {
+        return BankSyncOutcome.unchanged;
+      }
 
       final questionIds = [for (final q in bank.questions) q.id];
       final topicIds = [for (final t in bank.topics) t.id];
@@ -115,6 +109,7 @@ final class BankSync {
               topicId: q.topicId,
               stem: q.stem,
               explanation: Value(q.explanation),
+              isDraft: Value(q.isDraft),
               position: i,
             ),
         ]);
@@ -162,6 +157,8 @@ final class BankSync {
               courseId: courseId,
               contentHash: hash,
               importedAt: _clock(),
+              origin: Value(origin.name),
+              sourceName: Value(sourceName),
             ),
           );
       return existing == null

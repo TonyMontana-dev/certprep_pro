@@ -13,7 +13,7 @@ void main() {
 
   setUp(() async {
     db = memoryDatabase();
-    await BankSync(db).syncAll([
+    await BankSync(db).syncBundled([
       bankFile(bankJson()),
       bankFile(
         bankJson(

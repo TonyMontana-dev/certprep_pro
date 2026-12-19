@@ -60,6 +60,7 @@ final class Question {
     required this.stem,
     required List<AnswerOption> options,
     this.explanation,
+    this.isDraft = false,
   }) : options = List.unmodifiable(options);
 
   final String id;
@@ -69,6 +70,9 @@ final class Question {
   /// Options in authored order. Shuffle a copy for display.
   final List<AnswerOption> options;
   final String? explanation;
+
+  /// Written but not yet reviewed by a person; the app labels it as a draft.
+  final bool isDraft;
 
   AnswerOption get correctOption => options.firstWhere((o) => o.isCorrect);
 

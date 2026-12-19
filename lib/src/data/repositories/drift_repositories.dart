@@ -29,7 +29,7 @@ final class DriftCatalogRepository implements CatalogRepository {
               if (c.trackId == t.id) _course(c),
           ],
         ),
-    ];
+    ].where((t) => t.courses.isNotEmpty).toList();
   }
 
   @override
@@ -186,6 +186,7 @@ Future<List<Question>> loadQuestions(
         stem: r.stem,
         explanation: r.explanation,
         options: options[r.id] ?? const [],
+        isDraft: r.isDraft,
       ),
   ];
 }

@@ -6,7 +6,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../data/content/bank_sync.dart';
 import '../data/content/bundled_banks.dart';
 import '../data/db/app_database.dart';
+import '../data/repositories/drift_bank_repository.dart';
 import '../data/repositories/drift_repositories.dart';
+import '../domain/banks.dart';
 import '../domain/repositories.dart';
 
 /// The on-device database, closed when the app's provider scope is disposed.
@@ -42,6 +44,13 @@ final bookmarkRepositoryProvider = Provider<BookmarkRepository>(
   (ref) => DriftBookmarkRepository(ref.watch(appDatabaseProvider)),
 );
 
+final bankRepositoryProvider = Provider<BankRepository>(
+  (ref) => DriftBankRepository(
+    ref.watch(appDatabaseProvider),
+    clock: ref.watch(clockProvider),
+  ),
+);
+
 final settingsRepositoryProvider = Provider<SettingsRepository>(
   (ref) => DriftSettingsRepository(ref.watch(appDatabaseProvider)),
 );
@@ -53,5 +62,5 @@ final appStartupProvider = FutureProvider<void>((ref) async {
   await BankSync(
     ref.watch(appDatabaseProvider),
     clock: ref.watch(clockProvider),
-  ).syncAll(files);
+  ).syncBundled(files);
 });

@@ -1,11 +1,13 @@
 import 'dart:convert';
 
+import 'package:certprep_pro/src/domain/banks.dart';
 import 'package:certprep_pro/src/data/content/bank_parser.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../support/fixtures.dart';
 
-ParsedBank parse(Object json) => parseBank(jsonEncode(json), source: 'test');
+ParsedBank parse(Object json) =>
+    parseJsonBank(jsonEncode(json), source: 'test');
 
 /// The issues reported for [json].
 List<String> issuesOf(Object json) {
@@ -65,9 +67,33 @@ void main() {
     expect(question.options[1].explanation, isNull);
   });
 
+  test('reads the optional draft flag', () {
+    final draft = questionJson('demo-0001')..['draft'] = true;
+    final bank = parse(
+      bankJson(
+        topics: {
+          'demo.t': [draft, questionJson('demo-0002')],
+        },
+      ),
+    );
+    expect(bank.questions.map((q) => q.isDraft), [true, false]);
+
+    final wrong = questionJson('demo-0001')..['draft'] = 'yes';
+    expect(
+      issuesOf(
+        bankJson(
+          topics: {
+            'demo.t': [wrong],
+          },
+        ),
+      ),
+      [r'$.topics[0].questions[0].draft: expected true or false, found "yes"'],
+    );
+  });
+
   test('rejects text that is not JSON', () {
     expect(
-      () => parseBank('{not json', source: 'broken.json'),
+      () => parseJsonBank('{not json', source: 'broken.json'),
       throwsA(
         isA<BankFormatException>()
             .having((e) => e.source, 'source', 'broken.json')

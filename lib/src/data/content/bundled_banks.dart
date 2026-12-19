@@ -1,9 +1,10 @@
 import 'package:flutter/services.dart';
 
-import 'bank_sync.dart';
+import '../../domain/banks.dart';
+import 'bank_files.dart';
 
-/// Folder of the question banks shipped with the app. Every `.json` file in it
-/// is loaded, so adding a bank needs no code change.
+/// Folder of the question banks shipped with the app. Every `.json` or `.md`
+/// file in it is loaded, so adding a bank needs no code change.
 const String bundledBanksFolder = 'assets/banks/';
 
 /// Reads every bundled bank file from [bundle], sorted by path.
@@ -12,7 +13,11 @@ Future<List<BankFile>> loadBundledBanks(AssetBundle bundle) async {
   final paths =
       manifest
           .listAssets()
-          .where((p) => p.startsWith(bundledBanksFolder) && p.endsWith('.json'))
+          .where(
+            (p) =>
+                p.startsWith(bundledBanksFolder) &&
+                bankFileExtensions.contains(fileExtension(p)),
+          )
           .toList()
         ..sort();
   return [

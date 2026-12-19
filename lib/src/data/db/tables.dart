@@ -47,6 +47,9 @@ class Questions extends Table {
   TextColumn get stem => text()();
   TextColumn get explanation => text().nullable()();
 
+  /// Written but not yet reviewed by a person (added in schema 2).
+  BoolColumn get isDraft => boolean().withDefault(const Constant(false))();
+
   /// Authored order within the course.
   IntColumn get position => integer()();
 
@@ -81,6 +84,12 @@ class BankSources extends Table {
   /// SHA-256 of the bank file; the bank is re-imported when it changes.
   TextColumn get contentHash => text()();
   DateTimeColumn get importedAt => dateTime()();
+
+  /// A `BankOrigin` name (added in schema 2; banks before it were bundled).
+  TextColumn get origin => text().withDefault(const Constant('bundled'))();
+
+  /// File the bank was read from (added in schema 2).
+  TextColumn get sourceName => text().nullable()();
 
   @override
   Set<Column<Object>> get primaryKey => {courseId};

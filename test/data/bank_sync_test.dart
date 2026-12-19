@@ -1,4 +1,4 @@
-import 'package:certprep_pro/src/data/content/bank_parser.dart';
+import 'package:certprep_pro/src/domain/banks.dart';
 import 'package:certprep_pro/src/data/content/bank_sync.dart';
 import 'package:certprep_pro/src/data/db/app_database.dart';
 import 'package:certprep_pro/src/data/repositories/drift_repositories.dart';
@@ -21,19 +21,19 @@ void main() {
       [for (final q in await db.select(db.questions).get()) q.id]..sort();
 
   test('imports a bank, then skips it while unchanged', () async {
-    expect(await sync.syncAll([bankFile(bankJson())]), {
+    expect(await sync.syncBundled([bankFile(bankJson())]), {
       'demo': BankSyncOutcome.imported,
     });
     expect(await questionIds(), ['demo-0001', 'demo-0002', 'demo-0003']);
     expect(await db.select(db.questionOptions).get(), hasLength(12));
 
-    expect(await sync.syncAll([bankFile(bankJson())]), {
+    expect(await sync.syncBundled([bankFile(bankJson())]), {
       'demo': BankSyncOutcome.unchanged,
     });
   });
 
   test('updates in place and keeps bookmarks and history', () async {
-    await sync.syncAll([bankFile(bankJson())]);
+    await sync.syncBundled([bankFile(bankJson())]);
     final progress = DriftProgressRepository(db);
     final bookmarks = DriftBookmarkRepository(db);
     final session = await progress.startSession(
@@ -62,7 +62,7 @@ void main() {
         ],
       },
     );
-    expect(await sync.syncAll([bankFile(v2)]), {
+    expect(await sync.syncBundled([bankFile(v2)]), {
       'demo': BankSyncOutcome.updated,
     });
 
@@ -80,7 +80,7 @@ void main() {
   });
 
   test('removes options a new version dropped', () async {
-    await sync.syncAll([bankFile(bankJson())]);
+    await sync.syncBundled([bankFile(bankJson())]);
     final v2 = bankJson(
       topics: {
         'demo.basics': [
@@ -92,7 +92,7 @@ void main() {
         ],
       },
     );
-    await sync.syncAll([bankFile(v2)]);
+    await sync.syncBundled([bankFile(v2)]);
     final options = await db.select(db.questionOptions).get();
     expect(options.map((o) => '${o.questionId}/${o.optionId}'), [
       'demo-0001/a',
@@ -103,7 +103,7 @@ void main() {
   test('validates every file before writing anything', () async {
     final broken = bankJson(courseId: 'other')..['formatVersion'] = 3;
     await expectLater(
-      sync.syncAll([
+      sync.syncBundled([
         bankFile(bankJson()),
         bankFile(broken, name: 'other.json'),
       ]),
@@ -114,12 +114,12 @@ void main() {
 
   test('rejects two files for the same course', () async {
     await expectLater(
-      sync.syncAll([
+      sync.syncBundled([
         bankFile(bankJson(), name: 'a.json'),
         bankFile(bankJson(), name: 'b.json'),
       ]),
       throwsA(
-        isA<BankSyncException>().having(
+        isA<BankConflictException>().having(
           (e) => e.message,
           'message',
           contains('"a.json" and "b.json"'),
@@ -130,14 +130,14 @@ void main() {
 
   test('rejects one track id with two titles', () async {
     await expectLater(
-      sync.syncAll([
+      sync.syncBundled([
         bankFile(bankJson(), name: 'a.json'),
         bankFile(
           bankJson(courseId: 'other', trackTitle: 'Certs'),
           name: 'b.json',
         ),
       ]),
-      throwsA(isA<BankSyncException>()),
+      throwsA(isA<BankConflictException>()),
     );
   });
 }

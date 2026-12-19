@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:certprep_pro/src/data/content/bank_sync.dart';
+import 'package:certprep_pro/src/domain/banks.dart';
 import 'package:certprep_pro/src/data/db/app_database.dart';
 import 'package:certprep_pro/src/domain/catalog.dart';
 import 'package:drift/native.dart';
