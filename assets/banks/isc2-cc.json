@@ -1,0 +1,2652 @@
+{
+  "formatVersion": 2,
+  "track": {
+    "id": "certifications",
+    "title": "Certifications"
+  },
+  "course": {
+    "id": "isc2-cc",
+    "title": "ISC2 Certified in Cybersecurity (CC)"
+  },
+  "topics": [
+    {
+      "id": "isc2-cc.security-principles",
+      "title": "Security Principles",
+      "questions": [
+        {
+          "id": "isc2-cc-0001",
+          "stem": "What is the primary goal of information security?",
+          "explanation": "The primary goal is to ensure the confidentiality, integrity, and availability of information.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Maximize system performance",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Ensure the CIA triad",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Prevent physical access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Minimize cost of security",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0004",
+          "stem": "What is the purpose of a security policy?",
+          "explanation": "A security policy outlines the rules and procedures for protecting an organization's information assets.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To define user roles",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To outline security practices",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To manage network traffic",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To monitor system performance",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0005",
+          "stem": "Which security principle is violated when an unauthorized person intercepts and reads confidential information during transmission?",
+          "explanation": "Confidentiality is the principle that ensures information is not disclosed to unauthorized individuals. If someone intercepts and reads data they are not allowed to see, confidentiality is compromised.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confidentiality",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Integrity",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Availability",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Authentication",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0006",
+          "stem": "An employee discovers that a file's checksum no longer matches the expected value, indicating the file was altered without authorization. Which principle of information security has been compromised?",
+          "explanation": "Altered data that no longer matches its original checksum means the integrity of the file is compromised. Integrity involves guarding against improper modification or destruction of information.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confidentiality",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Integrity",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Availability",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Authentication",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0007",
+          "stem": "A server outage causes a critical application to be unavailable for several hours. Which principle of the CIA triad was most directly impacted by this outage?",
+          "explanation": "An outage that makes an application unavailable affects availability, which ensures systems and data are accessible to authorized users when needed.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Confidentiality",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Integrity",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Availability",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "Non-repudiation",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0008",
+          "stem": "Which of the following is an example of multi-factor authentication?",
+          "explanation": "A smart card (something you have) plus a PIN (something you know) are two distinct factor types, making it multi-factor authentication.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Swiping a smart card and entering a PIN",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Logging in with a username and password",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Scanning two different fingerprints",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Entering a password and a PIN",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0009",
+          "stem": "What is the difference between authentication and authorization in access control?",
+          "explanation": "Authentication is verifying a user's identity, and authorization is determining what that authenticated user is allowed to access.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Authentication verifies a user's identity, whereas authorization determines what resources that user can access",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Authentication grants permissions to users, while authorization establishes their identity",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Authentication and authorization are the same thing",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Authentication logs user actions, and authorization reviews those logs for violations",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0010",
+          "stem": "What best describes the security principle of non-repudiation?",
+          "explanation": "Non-repudiation means ensuring a user cannot deny having performed an action. This is often enforced via mechanisms like digital signatures.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ensuring that if a user performs an action, they cannot later deny having done so",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Preventing damage to an organization's reputation during a breach",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Requiring multiple approvals for sensitive actions to protect the organization's reputation",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Preventing reuse of network sessions by attackers",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0011",
+          "stem": "Which of the following best describes data privacy in a cybersecurity context?",
+          "explanation": "Privacy involves protecting personal data and ensuring individuals have control over how their information is used.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Protecting personal data and allowing individuals control over how their information is collected and used",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Ensuring only authorized users can access information (regardless of its sensitivity)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Guaranteeing that data remains unaltered during storage and transit",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Keeping systems available to users whenever needed",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0012",
+          "stem": "Which of the following is NOT a common strategy for addressing risk in risk management?",
+          "explanation": "\"Risk ignorance\" is not a valid risk management strategy. Common strategies include mitigation, avoidance, transference, and acceptance.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Risk mitigation",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Risk avoidance",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Risk transference",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Risk ignorance",
+              "correct": true
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0013",
+          "stem": "A company discontinues using a software after determining the risk is too high and cannot be cost-effectively mitigated. What is this an example of?",
+          "explanation": "This is risk avoidance — eliminating the risky activity entirely.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Risk avoidance",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Risk acceptance",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Risk mitigation",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Risk transfer",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0014",
+          "stem": "Choosing to take no additional action for a low-impact risk that falls within risk tolerance is an example of:",
+          "explanation": "When the risk is within acceptable limits and no action is taken, it is risk acceptance.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Risk acceptance",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Risk avoidance",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Risk mitigation",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Risk sharing",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0015",
+          "stem": "Implementing a firewall to reduce the likelihood of a cyber attack is an example of:",
+          "explanation": "This is risk mitigation — implementing controls to reduce the impact or likelihood of a threat.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Risk mitigation",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Risk avoidance",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Risk transfer",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Risk acceptance",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0016",
+          "stem": "Which of the following best describes an administrative control in security?",
+          "explanation": "Administrative controls include policies, training, and procedures implemented by management.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A policy or procedure set by management, such as a security training program or data handling policy",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A device or software that filters network traffic, like a firewall",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A physical barrier or device, like a locked door or security camera",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "A security measure implemented in hardware or software, like encryption or an antivirus program",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0021",
+          "stem": "What is the typical sequence of steps in access control?",
+          "explanation": "The correct order is Identification → Authentication → Authorization.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Identification -> Authentication -> Authorization",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Authentication -> Identification -> Authorization",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Authorization -> Authentication -> Audit",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Authentication -> Encryption -> Authorization",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0027",
+          "stem": "What is the purpose of multi-factor authentication?",
+          "explanation": "Multi-factor authentication adds an extra layer of security by requiring multiple forms of verification.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To simplify user access",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To enhance security",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To reduce password complexity",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To eliminate the need for passwords",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0028",
+          "stem": "What is the purpose of a password policy?",
+          "explanation": "A password policy defines rules for creating and managing passwords to enhance security.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To allow users to choose any password",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To enforce strong password practices",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To eliminate the need for passwords",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To simplify user access",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0030",
+          "stem": "Which of the following is an example of a physical access control designed to prevent tailgating?",
+          "explanation": "A mantrap is a small enclosure with two interlocking doors designed to prevent tailgating by isolating individuals.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A mantrap (two-door entry system)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A VPN tunnel",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A biometric login prompt on a computer",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "An intrusion detection system",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0038",
+          "stem": "The correct order of steps for granting access to a secured resource is:",
+          "explanation": "The sequence is: Identification → Authentication → Authorization.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Identification, then Authentication, then Authorization",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Authorization, then Authentication, then Identification",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Authentication, then Authorization, then Identification",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Authentication, then Accounting, then Authorization",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0040",
+          "stem": "A fingerprint scan is an example of which authentication factor?",
+          "explanation": "Fingerprints fall under 'something you are', which is a biometric factor.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Something you are",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Something you have",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Something you know",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Something you do",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0041",
+          "stem": "A smart card that generates a one-time code is an example of:",
+          "explanation": "This is 'something you have' — a physical item used for authentication.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Something you have",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Something you know",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Something you are",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Something you type",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0042",
+          "stem": "What should a strong password policy include?",
+          "explanation": "Strong policies enforce minimum length, complexity, and periodic password changes.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Requirements for minimum length, complexity (mix of character types), and regular password changes",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Allowing users to reuse the same password indefinitely",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Sharing of passwords among team members",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Writing down passwords on sticky notes as a backup",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0043",
+          "stem": "What is the purpose of an Acceptable Use Policy (AUP)?",
+          "explanation": "An AUP defines what employees are allowed and not allowed to do with organizational IT resources.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To outline the rules and expectations for how employees may use the organization’s IT assets and network",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "To specify how long data must be retained and when it should be deleted",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "To grant every user full administrative privileges",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To define password complexity requirements",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0044",
+          "stem": "What is a BYOD policy designed to do?",
+          "explanation": "A BYOD policy governs how personal devices may be used for work and what security controls must be enforced.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Set security requirements and guidelines for employees using personal devices (like smartphones, laptops) for work purposes",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Prohibit employees from using personal phones for work",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Force the company to purchase a device for every personal activity",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Allow unrestricted access to the network for any device an employee brings in",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc2-cc.security-governance",
+      "title": "Security Governance",
+      "questions": [
+        {
+          "id": "isc2-cc-0029",
+          "stem": "An unauthorized visitor slips in behind an employee through a secure door without using a badge. What is this security breach called?",
+          "explanation": "This is known as tailgating — when an unauthorized person follows someone through a secure entry without presenting credentials.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tailgating",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Phishing",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Shoulder surfing",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Brute forcing",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0045",
+          "stem": "Why is security awareness training important for access control and overall security?",
+          "explanation": "It teaches users to recognize threats like phishing and to follow safe practices, reducing the risk of human error.",
+          "options": [
+            {
+              "id": "a",
+              "text": "It educates users on safe practices (like handling phishing attempts, using strong passwords)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "It replaces the need for technical controls",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "It allows employees to bypass policies",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "It only serves a compliance checkbox",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0060",
+          "stem": "What is the primary difference between business continuity (BC) and disaster recovery (DR)?",
+          "explanation": "BC is about maintaining critical operations during and after a disruption, while DR focuses specifically on restoring IT systems and data.",
+          "options": [
+            {
+              "id": "a",
+              "text": "BC is about keeping critical operations running during and after a disruption, while DR focuses on restoring IT systems and data after a disaster",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "BC deals only with cyber attacks, whereas DR deals with natural disasters",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "BC is handled by management, and DR is handled by technical staff - they are unrelated processes",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "There is no difference; business continuity and disaster recovery are two terms for the same thing",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0061",
+          "stem": "What is a Business Impact Analysis (BIA) used for in business continuity planning?",
+          "explanation": "A BIA identifies critical business functions and the effects of their disruption, helping prioritize recovery strategies.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Identifying an organization's critical functions and the effects of their interruption, to prioritize recovery strategies",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Scanning the network for vulnerabilities before a disaster occurs",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Documenting contact information for emergency responders",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Determining the monetary value of the company's assets for insurance purposes",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0062",
+          "stem": "In disaster recovery terms, what does Recovery Point Objective (RPO) refer to?",
+          "explanation": "RPO is the maximum tolerable period of data loss, determining how current the recovered data should be.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The maximum amount of data loss (measured in time) that is acceptable in the event of a disaster",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "The target time within which systems must be restored after an outage",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "The physical point to which backups are sent",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "The number of users that can be served when running in disaster mode",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0063",
+          "stem": "Which of these components is most essential for any disaster recovery plan?",
+          "explanation": "Regular off-site backups are critical for recovering from catastrophic events.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Regular data backups stored off-site",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Guard dogs at the data center",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "An intrusion detection system",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Employee social events",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0067",
+          "stem": "Which of the following is a major distinction between business continuity planning and incident response planning?",
+          "explanation": "Business continuity is broader, covering full business operations, while incident response focuses on handling specific security incidents.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Business continuity focuses on keeping the entire business operational (people, processes, facilities), whereas incident response focuses specifically on IT security incidents",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Business continuity is only concerned with natural disasters, while incident response is only for cyber attacks",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Business continuity planning is the responsibility of IT staff, but incident response planning is handled by senior executives exclusively",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "There is no difference - they are identical in scope",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc2-cc.iam-concepts",
+      "title": "Identity And Access Management (IAM) Concepts",
+      "questions": [
+        {
+          "id": "isc2-cc-0002",
+          "stem": "What does the principle of least privilege ensure?",
+          "explanation": "It ensures users only have the minimum access required for their role.",
+          "options": [
+            {
+              "id": "a",
+              "text": "All users get admin access",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Access is granted based on job requirements",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "Users can request more privileges anytime",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Access is shared among teams",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0017",
+          "stem": "Requiring that no single person can complete all steps of a sensitive transaction implements which security principle?",
+          "explanation": "This is the principle of separation of duties — dividing responsibilities to reduce the risk of fraud or error.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Separation of duties",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Least privilege",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Non-repudiation",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Security through obscurity",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0018",
+          "stem": "Allowing a file owner to decide who can access the file is an example of which access control model?",
+          "explanation": "This is Discretionary Access Control (DAC), where the owner determines access permissions.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Role-Based Access Control (RBAC)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Attribute-Based Access Control (ABAC)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0019",
+          "stem": "Which access control model is used in government systems with classified labels (e.g., Confidential, Secret)?",
+          "explanation": "Mandatory Access Control (MAC) is used in environments where access is based on classifications and policies, not user discretion.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Role-Based Access Control (RBAC)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Rule-Based Access Control",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0020",
+          "stem": "Assigning permissions to users based on job roles like 'HR Manager' or 'Developer' describes which model?",
+          "explanation": "Role-Based Access Control (RBAC) assigns permissions based on organizational roles or functions.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Role-Based Access Control (RBAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Attribute-Based Access Control (ABAC)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0022",
+          "stem": "In access control terminology, which of the following is considered a subject?",
+          "explanation": "A subject is an active entity that requests access to resources, such as a user or process.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A user attempting to read a file",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A confidential file stored on a server",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A database table containing customer data",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "A printer shared on the network",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0023",
+          "stem": "What does the principle of least privilege dictate?",
+          "explanation": "It requires granting users only the permissions necessary to perform their job duties.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Only the minimum access rights necessary to perform their job duties",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Access rights equal to their highest level of clearance",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "No access to any system until they receive security training",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "All permissions by default, revoking them only if misuse occurs",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0024",
+          "stem": "Which scenario violates the principle of least privilege?",
+          "explanation": "Granting full administrator rights to all employees is excessive and violates the principle of least privilege.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every employee is given full administrator rights on all systems",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A database admin can access servers but not HR payroll files",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A customer service rep is allowed to view but not delete customer records",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Network engineers have access to devices but not financial systems",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0025",
+          "stem": "Which of the following scenarios would be considered a security weakness under the separation of duties principle?",
+          "explanation": "Allowing the same employee to both initiate and approve a vendor payment concentrates too much power and violates separation of duties.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The same employee can both initiate and approve a vendor payment",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "One employee requests a purchase and another approves it",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Code development and deployment are done by different people",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Two admins must jointly approve deletion of critical data",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0026",
+          "stem": "Which model uses roles to determine access permissions?",
+          "explanation": "Role-Based Access Control (RBAC) uses roles to manage access.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Discretionary Access Control",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Mandatory Access Control",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Role-Based Access Control",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "Rule-Based Access Control",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0031",
+          "stem": "In access control terms, which of the following entities is a subject rather than an object?",
+          "explanation": "A subject is an active entity (e.g., a user or process) that requests access to a resource.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A user process requesting access to a file",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A database table containing customer records",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A secure file server storing archives",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "A confidential document on a shared drive",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0032",
+          "stem": "The security principle of least privilege dictates that:",
+          "explanation": "Users should be granted only the minimum access necessary to perform their job duties.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Users are granted only the minimum access rights required to perform their duties",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Every user should have administrative privileges in case they need to do elevated tasks",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Access should be granted based on seniority",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "All access decisions are made by a central authority without user input",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0033",
+          "stem": "Which scenario is a clear violation of the least privilege principle?",
+          "explanation": "Giving every employee full administrative rights provides more access than necessary and violates the least privilege principle.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Every employee in a company is given full administrator rights on all systems",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "A helpdesk technician has access only to user account management tools",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A marketing staff member can edit the website but cannot access server configuration files",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Database administrators have read/write access to databases but no access to HR payroll files",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0034",
+          "stem": "Separation of duties is primarily implemented to prevent:",
+          "explanation": "Separation of duties is designed to prevent fraud or errors by ensuring no single person has control over an entire process.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Fraud or errors by ensuring no single individual has total control over a critical process",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Collisions on a network",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Data from being accessible due to multiple encryption layers",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "A user from having to remember multiple passwords",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0035",
+          "stem": "An access control model in which the owner of a file can determine who else is allowed to read or modify that file is known as:",
+          "explanation": "In Discretionary Access Control (DAC), the owner of the resource determines who can access it.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Rule-Based Access Control",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Attribute-Based Access Control (ABAC)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0036",
+          "stem": "A government agency uses classification labels and user clearances to determine access. What access control model is this?",
+          "explanation": "Mandatory Access Control (MAC) uses labels and clearances to restrict access based on system-enforced rules.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Role-Based Access Control (RBAC)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Hybrid Access Control",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0037",
+          "stem": "A company assigns permissions based on users' departments and job functions. This is an example of:",
+          "explanation": "This is Role-Based Access Control (RBAC), where permissions are assigned according to user roles.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Role-Based Access Control (RBAC)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Discretionary Access Control (DAC)",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Mandatory Access Control (MAC)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Multi-factor Access Control",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0039",
+          "stem": "In access control, what are the subject and object in a file access request?",
+          "explanation": "The subject is the user or process requesting access; the object is the file or resource.",
+          "options": [
+            {
+              "id": "a",
+              "text": "The subject is the user (or process), and the object is the file",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "The subject is the file, and the object is the user requesting access",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "The subject is the operating system, and the object is the server",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Subject and object are interchangeable in this context",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc2-cc.networking-cloud-security",
+      "title": "Networking and Cloud Security Concepts",
+      "questions": [
+        {
+          "id": "isc2-cc-0046",
+          "stem": "What is the purpose of a firewall?",
+          "explanation": "A firewall monitors and controls incoming and outgoing network traffic based on predetermined security rules.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To encrypt data",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To filter network traffic",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To store sensitive information",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To manage user authentication",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0047",
+          "stem": "Which networking device operates primarily at the Network Layer (Layer 3) of the OSI model and is used to forward packets between different networks?",
+          "explanation": "A router works at OSI Layer 3 (Network Layer) and forwards packets based on IP addresses. It connects different networks using routing tables.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Router",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Switch",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Hub",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Network Interface Card (NIC)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0048",
+          "stem": "By default, HTTPS (secure web traffic) uses which TCP port number?",
+          "explanation": "HTTPS uses TCP port 443. HTTP uses port 80, FTP uses 21, and SMTP uses 25.",
+          "options": [
+            {
+              "id": "a",
+              "text": "443",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "80",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "21",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "25",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0049",
+          "stem": "How many bits are in an IPv6 address, and how does that compare to IPv4?",
+          "explanation": "IPv6 uses 128-bit addresses, compared to 32-bit IPv4 addresses. This allows for vastly more possible addresses.",
+          "options": [
+            {
+              "id": "a",
+              "text": "IPv6 addresses are 128 bits, whereas IPv4 addresses are 32 bits",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "IPv6 addresses are 64 bits, IPv4 are 32 bits",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "IPv6 and IPv4 both use 32-bit addresses",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "IPv6 uses 256-bit addresses, vs 32-bit for IPv4",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0050",
+          "stem": "What is a major security risk associated with unsecured Wi-Fi networks?",
+          "explanation": "Attackers can eavesdrop on wireless traffic and capture sensitive data if Wi-Fi is not encrypted.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Attackers can eavesdrop on wireless traffic and capture sensitive data if the Wi-Fi is not encrypted",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Wi-Fi signals cannot be intercepted at all, so there is no risk",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Unsecured Wi-Fi automatically infects connected devices with malware",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Using unsecured Wi-Fi will physically damage a device's hardware",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0051",
+          "stem": "A Distributed Denial of Service (DDoS) attack is characterized by:",
+          "explanation": "A DDoS attack involves many compromised systems flooding a target with traffic, overwhelming its resources.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Many compromised systems flooding a target with traffic, overwhelming its capacity",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "An attacker stealing passwords via phishing emails",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Exploiting a software vulnerability to gain unauthorized access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Intercepting communication between two parties without their knowledge",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0052",
+          "stem": "What is the key difference between a virus and a worm?",
+          "explanation": "A worm can spread on its own without user action, while a virus needs a host file and typically user interaction.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A worm can spread by itself across networks without human action, whereas a virus requires a host file and user action to spread",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "There is no difference - 'virus' and 'worm' are synonymous",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "A virus is always non-malicious, while a worm is always malicious",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Viruses only target mobile phones, and worms only target servers",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0053",
+          "stem": "What type of device monitors network traffic for suspicious activity and generates alerts, but does not take direct action to stop threats?",
+          "explanation": "An Intrusion Detection System (IDS) observes and reports activity, whereas an IPS can actively block it.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Intrusion Detection System (IDS)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Firewall",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Intrusion Prevention System (IPS)",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Load balancer",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0054",
+          "stem": "What is the fundamental difference between an IDS and an IPS?",
+          "explanation": "An IDS monitors and alerts; an IPS can automatically block or mitigate detected threats.",
+          "options": [
+            {
+              "id": "a",
+              "text": "An IDS monitors and alerts on suspicious activity but generally does not block it, whereas an IPS can automatically block or reject malicious traffic",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "IDS runs on network hardware, IPS runs on servers only",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "IDS is used only for physical security, IPS is for cyber security",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "There is no difference - the terms are interchangeable",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0055",
+          "stem": "What is the primary function of a network firewall?",
+          "explanation": "A firewall filters and controls network traffic based on security rules to protect internal networks from threats.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To filter and control incoming and outgoing network traffic based on predetermined security rules",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "To encrypt all network traffic end-to-end",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "To capture and store all network packets for forensic analysis only",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To physically stop people from accessing the server room",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0056",
+          "stem": "What is the purpose of network segmentation?",
+          "explanation": "Network segmentation divides a network into zones to contain threats and improve performance and security.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To isolate network segments to limit lateral movement and improve performance",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "To allow unrestricted access to all systems",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "To reduce the number of devices on the network",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To improve Wi-Fi signal strength",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "isc2-cc.security-operations-incident-response",
+      "title": "Security Operations and Incident Response",
+      "questions": [
+        {
+          "id": "isc2-cc-0003",
+          "stem": "What is the purpose of encryption?",
+          "explanation": "Encryption protects data by converting it into a format that cannot be read without a decryption key.",
+          "options": [
+            {
+              "id": "a",
+              "text": "To compress data",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "To protect data confidentiality",
+              "correct": true
+            },
+            {
+              "id": "c",
+              "text": "To improve data integrity",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "To enhance system performance",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0057",
+          "stem": "Why is patch management important for network security?",
+          "explanation": "Applying security patches closes known vulnerabilities before attackers can exploit them.",
+          "options": [
+            {
+              "id": "a",
+              "text": "It addresses known vulnerabilities and helps prevent exploits",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "It makes systems run faster",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "It updates graphics drivers",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "It improves internet download speeds",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0058",
+          "stem": "What does a SIEM system do in a network environment?",
+          "explanation": "SIEM (Security Information and Event Management) aggregates and correlates logs from various sources to detect suspicious patterns.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Aggregates and correlates logs from multiple sources to identify security incidents",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Physically secures the data center",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Provides secure VPN access",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Scans endpoints for malware",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0059",
+          "stem": "What is the first step in incident response?",
+          "explanation": "The first step is to prepare for potential incidents.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Contain the incident",
+              "correct": false
+            },
+            {
+              "id": "b",
+              "text": "Identify the incident",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Prepare for incidents",
+              "correct": true
+            },
+            {
+              "id": "d",
+              "text": "Recover from the incident",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0064",
+          "stem": "Which of the following is typically the first phase of an incident response process?",
+          "explanation": "Preparation is the first step and involves planning and readiness before incidents occur.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Preparation (planning and readiness before incidents occur)",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Detection and analysis of an incident",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Containment of the incident",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Eradication and recovery",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0065",
+          "stem": "The containment phase of incident response is primarily intended to:",
+          "explanation": "Containment is about limiting the spread of an incident and preventing additional damage.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Limit the further spread of an incident and prevent additional damage",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Identify the attacker's identity",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Determine which laws were violated",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Restore systems to normal operation immediately",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0066",
+          "stem": "After an incident has been handled, what does the 'lessons learned' phase involve?",
+          "explanation": "Lessons learned is a post-incident review used to assess and improve future incident response processes.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Review what happened, analyze the response, and identify improvements",
+              "correct": true
+            },
+            {
+              "id": "b",
+              "text": "Eradicate the threat completely",
+              "correct": false
+            },
+            {
+              "id": "c",
+              "text": "Notify law enforcement",
+              "correct": false
+            },
+            {
+              "id": "d",
+              "text": "Update employee contact lists",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0068",
+          "stem": "What is the main purpose of data classification?",
+          "explanation": "Classification is the first step of data handling: once data is placed in a sensitivity category, labeling, access, storage, transmission and disposal rules follow from that category.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "To assign data to sensitivity categories so the right protection and handling rules can be applied",
+              "correct": true,
+              "explanation": "Classification groups data by sensitivity (for example public, internal, confidential) so that each category gets suitable controls."
+            },
+            {
+              "id": "b",
+              "text": "To compress data so that it uses less storage space",
+              "correct": false,
+              "explanation": "Compression reduces size; it says nothing about how sensitive data is or how to protect it."
+            },
+            {
+              "id": "c",
+              "text": "To encrypt all data with a single organization-wide key",
+              "correct": false,
+              "explanation": "Encryption may be one of the controls a classification requires, but classification itself does not encrypt anything."
+            },
+            {
+              "id": "d",
+              "text": "To delete data that is no longer needed",
+              "correct": false,
+              "explanation": "Deleting unneeded data is part of retention and disposal, not classification."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0069",
+          "stem": "After data has been classified, what does labeling accomplish?",
+          "explanation": "Classification decides how sensitive data is; labeling communicates that decision so the correct handling rules can be applied.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "It marks the data, or the media holding it, with its classification so people and systems handle it correctly",
+              "correct": true,
+              "explanation": "A label (such as a header, watermark or metadata tag) makes the classification visible wherever the data goes."
+            },
+            {
+              "id": "b",
+              "text": "It encrypts the data automatically",
+              "correct": false,
+              "explanation": "A label only marks the data; encryption is a separate control that the label may call for."
+            },
+            {
+              "id": "c",
+              "text": "It removes sensitive fields from the data",
+              "correct": false,
+              "explanation": "Removing or hiding fields is masking or redaction, not labeling."
+            },
+            {
+              "id": "d",
+              "text": "It decides who the data owner is",
+              "correct": false,
+              "explanation": "Ownership is assigned by the organization; a label records the classification, not who owns the data."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0070",
+          "stem": "A support portal shows customers' card numbers as ************1234. Which data handling technique is being used?",
+          "explanation": "Masking lets staff confirm a card or account by its last digits while the full sensitive value stays hidden.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Data masking",
+              "correct": true,
+              "explanation": "Masking hides part of a value (here all but the last four digits) so it can be displayed or used without exposing the full data."
+            },
+            {
+              "id": "b",
+              "text": "Hashing",
+              "correct": false,
+              "explanation": "A hash replaces the whole value with a fixed-length digest; it would not keep the last four digits readable."
+            },
+            {
+              "id": "c",
+              "text": "Media sanitization",
+              "correct": false,
+              "explanation": "Sanitization removes data from storage media before reuse or disposal; it is not about how a value is displayed."
+            },
+            {
+              "id": "d",
+              "text": "Data classification",
+              "correct": false,
+              "explanation": "Classification assigns a sensitivity level; it does not change how a value appears on screen."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0071",
+          "stem": "A hard drive that stored confidential data will be reused by another department. What should be done first?",
+          "explanation": "Media that held sensitive data must be sanitized before reuse or disposal, using a method suited to the media type; NIST SP 800-88 is a common reference for these methods.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Sanitize the drive with an approved method so the previous data cannot be recovered",
+              "correct": true,
+              "explanation": "Sanitization (for example overwriting, cryptographic erase or degaussing, depending on the media) makes the old data unrecoverable."
+            },
+            {
+              "id": "b",
+              "text": "Delete the files and empty the recycle bin",
+              "correct": false,
+              "explanation": "Deleting removes references to files; the data usually remains on the drive and can be recovered with common tools."
+            },
+            {
+              "id": "c",
+              "text": "Run a quick format",
+              "correct": false,
+              "explanation": "A quick format rebuilds the file system but does not overwrite the stored data."
+            },
+            {
+              "id": "d",
+              "text": "Put a label on the drive saying it has been used",
+              "correct": false,
+              "explanation": "A label does not remove any data from the drive."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0072",
+          "stem": "Which statement correctly describes symmetric encryption?",
+          "explanation": "Symmetric algorithms (such as AES) are fast and suited to bulk data, but the shared secret key has to be distributed safely.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "The same secret key is used to encrypt and to decrypt",
+              "correct": true,
+              "explanation": "In symmetric encryption both parties share one secret key, which must be exchanged and stored securely."
+            },
+            {
+              "id": "b",
+              "text": "A public key encrypts and a different, private key decrypts",
+              "correct": false,
+              "explanation": "Using a public/private key pair describes asymmetric encryption."
+            },
+            {
+              "id": "c",
+              "text": "It produces a fixed-length value that cannot be turned back into the original data",
+              "correct": false,
+              "explanation": "A one-way, fixed-length output describes a hash function, not encryption."
+            },
+            {
+              "id": "d",
+              "text": "It does not use any key",
+              "correct": false,
+              "explanation": "All encryption uses a key; without one, anyone could reverse it."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0073",
+          "stem": "Alice wants to send Bob a message that only Bob can read, using asymmetric cryptography. Which key should she use to encrypt it?",
+          "explanation": "For confidentiality with asymmetric cryptography, encrypt with the recipient's public key; only the recipient's private key can decrypt.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Bob's public key",
+              "correct": true,
+              "explanation": "Anything encrypted with Bob's public key can only be decrypted with Bob's private key, which only Bob holds."
+            },
+            {
+              "id": "b",
+              "text": "Bob's private key",
+              "correct": false,
+              "explanation": "Only Bob has his private key, and it is used for decrypting messages to him and for signing, not for others to encrypt with."
+            },
+            {
+              "id": "c",
+              "text": "Alice's private key",
+              "correct": false,
+              "explanation": "Encrypting with Alice's private key is how a signature works: anyone with Alice's public key could decrypt it, so it would not be confidential."
+            },
+            {
+              "id": "d",
+              "text": "Alice's public key",
+              "correct": false,
+              "explanation": "Only Alice's private key could decrypt that, so Bob could not read the message."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0074",
+          "stem": "Which property makes a cryptographic hash function useful for checking that a file has not been changed?",
+          "explanation": "Hashing supports integrity: if the computed digest matches the expected digest, the file is unchanged. Unlike encryption, hashing is designed to be one-way.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Even a small change to the input produces a very different fixed-length digest",
+              "correct": true,
+              "explanation": "Comparing the digest of a file with a known good digest reveals whether the file was modified."
+            },
+            {
+              "id": "b",
+              "text": "The digest can be decrypted with the right key to recover the original file",
+              "correct": false,
+              "explanation": "Hash functions are one-way; there is no key and the original input cannot be recovered from the digest."
+            },
+            {
+              "id": "c",
+              "text": "The digest grows longer as the file gets bigger",
+              "correct": false,
+              "explanation": "A hash function produces the same output length for any input size."
+            },
+            {
+              "id": "d",
+              "text": "It hides the file's contents from unauthorized readers",
+              "correct": false,
+              "explanation": "A hash does not make the file itself confidential; the file is unchanged. Confidentiality needs encryption."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0075",
+          "stem": "Why are organizations planning a move to quantum-resistant (post-quantum) cryptography?",
+          "explanation": "Data encrypted today could be recorded and decrypted later once such machines exist, so migration is being planned now. In 2024 NIST published its first post-quantum standards (FIPS 203, 204 and 205).",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "A large enough quantum computer could break widely used public-key algorithms such as RSA and elliptic-curve cryptography",
+              "correct": true,
+              "explanation": "Shor's algorithm, run on a sufficiently large quantum computer, could solve the math problems that RSA and elliptic-curve cryptography rely on."
+            },
+            {
+              "id": "b",
+              "text": "Quantum computers make symmetric encryption useless at any key size",
+              "correct": false,
+              "explanation": "Known quantum attacks weaken symmetric ciphers far less; using longer keys is considered an effective response."
+            },
+            {
+              "id": "c",
+              "text": "Post-quantum algorithms can only run on quantum computers",
+              "correct": false,
+              "explanation": "Post-quantum algorithms are designed to run on today's ordinary computers."
+            },
+            {
+              "id": "d",
+              "text": "Hash functions can no longer be used once quantum computers exist",
+              "correct": false,
+              "explanation": "Hash functions remain usable; post-quantum signature schemes are even built from them."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0076",
+          "stem": "Why should security logs be sent to a central, protected log server?",
+          "explanation": "Centralized, access-controlled logging (often feeding a SIEM) keeps an independent record of events and makes it possible to see activity across many systems.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "So logs can be correlated in one place and an attacker who compromises one system cannot easily alter or delete them",
+              "correct": true,
+              "explanation": "Central collection supports correlation and protects the evidence from tampering on the compromised host."
+            },
+            {
+              "id": "b",
+              "text": "So that each system can turn off its own logging",
+              "correct": false,
+              "explanation": "Systems still need to generate logs; centralization is about where the logs are kept and analyzed."
+            },
+            {
+              "id": "c",
+              "text": "Because a central log server needs no access controls",
+              "correct": false,
+              "explanation": "A log server holds sensitive evidence and needs strict access control."
+            },
+            {
+              "id": "d",
+              "text": "Because sending logs to a server encrypts them automatically",
+              "correct": false,
+              "explanation": "Transport and storage encryption have to be configured; they are not automatic."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0077",
+          "stem": "A security analyst receives these four alerts at the same time. Which should normally be investigated first?",
+          "explanation": "Triage ranks events by impact and urgency, considering how critical the affected asset and data are and whether the activity is ongoing.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Signs of data being sent out from a server that holds customer records",
+              "correct": true,
+              "explanation": "Possible ongoing exfiltration of sensitive data has the highest potential impact, so triage puts it first."
+            },
+            {
+              "id": "b",
+              "text": "A single failed login to a test account outside business hours",
+              "correct": false,
+              "explanation": "Worth reviewing, but one failed login on a test account has low impact."
+            },
+            {
+              "id": "c",
+              "text": "A port scan from the internet that the firewall blocked",
+              "correct": false,
+              "explanation": "The control already stopped it; it is useful context but rarely urgent."
+            },
+            {
+              "id": "d",
+              "text": "An antivirus definition update that failed on one laptop",
+              "correct": false,
+              "explanation": "This needs fixing, but it is a maintenance issue rather than an active incident."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0078",
+          "stem": "What does event correlation in a SIEM help an analyst do?",
+          "explanation": "Correlation rules connect events across systems and time, turning many low-level log entries into meaningful security alerts.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Link related events from different sources to recognize an attack that no single event would reveal",
+              "correct": true,
+              "explanation": "For example, a VPN login from a new country followed by unusual file access may only stand out when the events are combined."
+            },
+            {
+              "id": "b",
+              "text": "Delete duplicate log entries to save storage",
+              "correct": false,
+              "explanation": "Removing duplicates is log management, not correlation."
+            },
+            {
+              "id": "c",
+              "text": "Block malicious traffic at the network edge",
+              "correct": false,
+              "explanation": "Blocking traffic is done by firewalls or an IPS; a SIEM analyzes events."
+            },
+            {
+              "id": "d",
+              "text": "Encrypt stored logs",
+              "correct": false,
+              "explanation": "Encrypting logs protects them, but it is not correlation."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0079",
+          "stem": "Which type of threat actor is typically motivated by political or social causes rather than money?",
+          "explanation": "Knowing a threat actor's motivation (money, ideology, espionage, revenge, notoriety) helps predict what they will target.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Hacktivist",
+              "correct": true,
+              "explanation": "Hacktivists attack to promote a cause, for example by defacing websites or leaking data."
+            },
+            {
+              "id": "b",
+              "text": "Organized cybercrime group",
+              "correct": false,
+              "explanation": "Organized crime groups are mainly driven by financial gain."
+            },
+            {
+              "id": "c",
+              "text": "Script kiddie",
+              "correct": false,
+              "explanation": "Script kiddies use existing tools with little skill, often for curiosity or notoriety rather than a cause."
+            },
+            {
+              "id": "d",
+              "text": "Insider selling data to a competitor",
+              "correct": false,
+              "explanation": "This insider is driven by money."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0080",
+          "stem": "Which description best fits an advanced persistent threat (APT)?",
+          "explanation": "\"Advanced\" refers to skill and resources, \"persistent\" to staying in the target over time, and \"threat\" to a determined adversary.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "A well-resourced group, often state-sponsored, that gains access and stays hidden in a target network for a long time",
+              "correct": true,
+              "explanation": "APTs are skilled, patient and goal-driven, often aiming at espionage or long-term access."
+            },
+            {
+              "id": "b",
+              "text": "A virus that survives a computer restart",
+              "correct": false,
+              "explanation": "Persistence of a piece of malware is not what defines an APT; the term describes the actor and campaign."
+            },
+            {
+              "id": "c",
+              "text": "A single, short denial-of-service attack",
+              "correct": false,
+              "explanation": "APT activity is long-term and usually stealthy, the opposite of a short, noisy attack."
+            },
+            {
+              "id": "d",
+              "text": "An unskilled attacker using freely available tools",
+              "correct": false,
+              "explanation": "That describes a script kiddie; APTs are highly capable."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0081",
+          "stem": "What is cyber threat intelligence?",
+          "explanation": "Useful intelligence is relevant, timely and actionable, for example indicators of compromise to search logs for, or the techniques a group targeting your sector uses.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Evidence-based information about threats and threat actors, such as their tactics and indicators of compromise, used to make security decisions",
+              "correct": true,
+              "explanation": "Threat intelligence turns data about attackers into knowledge defenders can act on, such as what to block or hunt for."
+            },
+            {
+              "id": "b",
+              "text": "A firewall feature that blocks all unknown traffic",
+              "correct": false,
+              "explanation": "That is a filtering rule, not intelligence about threats."
+            },
+            {
+              "id": "c",
+              "text": "The process of restoring systems after an incident",
+              "correct": false,
+              "explanation": "That is recovery, part of incident response."
+            },
+            {
+              "id": "d",
+              "text": "An inventory of the organization's software licenses",
+              "correct": false,
+              "explanation": "A license inventory is asset management, not threat intelligence."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0082",
+          "stem": "MITRE ATT&CK is best described as which kind of resource?",
+          "explanation": "Threat frameworks such as MITRE ATT&CK and the Lockheed Martin Cyber Kill Chain give defenders a common language for describing attacks and checking where their detections have gaps.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "A framework describing the tactics and techniques adversaries have been observed using in real attacks",
+              "correct": true,
+              "explanation": "ATT&CK organizes real-world adversary behavior into tactics (goals) and techniques (how they are achieved)."
+            },
+            {
+              "id": "b",
+              "text": "A law that requires organizations to report data breaches",
+              "correct": false,
+              "explanation": "ATT&CK is a knowledge base, not a law or regulation."
+            },
+            {
+              "id": "c",
+              "text": "An encryption standard for data at rest",
+              "correct": false,
+              "explanation": "ATT&CK is not a cryptographic standard."
+            },
+            {
+              "id": "d",
+              "text": "A checklist for configuring firewall rules",
+              "correct": false,
+              "explanation": "ATT&CK describes attacker behavior; it is not a configuration checklist."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0083",
+          "stem": "Why should the incident response plan define how evidence and affected data are handled during an incident?",
+          "explanation": "The incident response plan should state how evidence is collected, stored, accessed and documented, in line with the organization's data handling policy.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "To preserve the integrity of evidence, for example with a chain of custody, and to protect sensitive data while it is investigated",
+              "correct": true,
+              "explanation": "Documented handling keeps evidence usable for analysis and possible legal action and keeps sensitive data protected."
+            },
+            {
+              "id": "b",
+              "text": "So affected data can be deleted immediately to stop the attack",
+              "correct": false,
+              "explanation": "Deleting data destroys evidence and may cause more damage; containment should preserve what is needed."
+            },
+            {
+              "id": "c",
+              "text": "So all incident data can be shared publicly for transparency",
+              "correct": false,
+              "explanation": "Incident data is often sensitive; sharing follows the plan's communication and legal rules."
+            },
+            {
+              "id": "d",
+              "text": "Because data handling only matters after the incident is closed",
+              "correct": false,
+              "explanation": "Evidence can be lost in the first minutes, so handling rules apply from the start."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0084",
+          "stem": "What is a tabletop exercise in incident response?",
+          "explanation": "Regular IR exercises, from tabletops to full simulations, reveal gaps in the plan and make sure people know their roles before a real incident.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "A discussion-based session in which the team walks through a realistic incident scenario to test the plan without touching live systems",
+              "correct": true,
+              "explanation": "Tabletop exercises check roles, decisions and communication in a low-risk setting."
+            },
+            {
+              "id": "b",
+              "text": "A full-scale test that shuts down production systems to see how the team reacts",
+              "correct": false,
+              "explanation": "That would be a disruptive live exercise; a tabletop is discussion-based."
+            },
+            {
+              "id": "c",
+              "text": "An automated scan of the network for vulnerabilities",
+              "correct": false,
+              "explanation": "Vulnerability scanning is security testing, not an incident response exercise."
+            },
+            {
+              "id": "d",
+              "text": "A penetration test performed only on the IT team's computers",
+              "correct": false,
+              "explanation": "A penetration test attacks systems; a tabletop exercise discusses a scenario."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0085",
+          "stem": "A company still runs an operating system that has reached end of life (EOL). What is the main security concern?",
+          "explanation": "Asset lifecycle management plans the upgrade, replacement or isolation of hardware and software before they reach end of life.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "The vendor no longer releases security updates, so newly found vulnerabilities stay unpatched",
+              "correct": true,
+              "explanation": "After EOL, new flaws are not fixed, and the risk grows over time."
+            },
+            {
+              "id": "b",
+              "text": "The operating system will stop working on a fixed date",
+              "correct": false,
+              "explanation": "EOL software usually keeps running; the problem is the lack of support and patches."
+            },
+            {
+              "id": "c",
+              "text": "EOL software cannot connect to a network",
+              "correct": false,
+              "explanation": "It can still connect, which is exactly why unpatched flaws are exposed."
+            },
+            {
+              "id": "d",
+              "text": "The license becomes open source",
+              "correct": false,
+              "explanation": "Reaching EOL does not change the license."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0086",
+          "stem": "A technician wants to change a firewall rule in production. What does a change management process require before the change is applied?",
+          "explanation": "Configuration and change management keeps systems in a known, approved state; unauthorized changes are a security risk in themselves.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "The change is documented, assessed for impact, approved, and has a rollback plan",
+              "correct": true,
+              "explanation": "Change management makes changes visible, reviewed and reversible, which reduces outages and security mistakes."
+            },
+            {
+              "id": "b",
+              "text": "The technician applies it right away and documents it only if problems occur",
+              "correct": false,
+              "explanation": "Unreviewed changes are a common cause of outages and security gaps."
+            },
+            {
+              "id": "c",
+              "text": "Any administrator may make the change without review if they think it is urgent",
+              "correct": false,
+              "explanation": "Emergency changes still follow a defined process and are reviewed and documented."
+            },
+            {
+              "id": "d",
+              "text": "The change is tested only in production",
+              "correct": false,
+              "explanation": "Changes should be tested before production where possible."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0087",
+          "stem": "What is a security baseline in configuration management?",
+          "explanation": "Comparing systems with their baseline reveals configuration drift and unauthorized changes.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "An approved, documented set of secure configuration settings that systems are built to and checked against",
+              "correct": true,
+              "explanation": "Baselines (for example based on CIS Benchmarks) define the minimum secure configuration, and deviations can be detected."
+            },
+            {
+              "id": "b",
+              "text": "The first backup taken of a new system",
+              "correct": false,
+              "explanation": "A backup copies data; a baseline defines configuration settings."
+            },
+            {
+              "id": "c",
+              "text": "The lowest network speed a system must support",
+              "correct": false,
+              "explanation": "A security baseline is about configuration, not performance."
+            },
+            {
+              "id": "d",
+              "text": "A list of all employees who may access a system",
+              "correct": false,
+              "explanation": "That is an access list, not a configuration baseline."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0088",
+          "stem": "In security readiness testing, what does a purple team do?",
+          "explanation": "Red teams emulate attackers, blue teams defend, and purple teaming makes the two collaborate so that every finding improves defenses.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Brings attackers (red team) and defenders (blue team) together to share findings and improve detection and response",
+              "correct": true,
+              "explanation": "Purple teaming turns red team activity into immediate improvements to blue team defenses."
+            },
+            {
+              "id": "b",
+              "text": "Attacks the organization the way a real adversary would",
+              "correct": false,
+              "explanation": "That is the red team."
+            },
+            {
+              "id": "c",
+              "text": "Monitors and defends the organization's systems day to day",
+              "correct": false,
+              "explanation": "That is the blue team."
+            },
+            {
+              "id": "d",
+              "text": "Audits the organization's financial records",
+              "correct": false,
+              "explanation": "Financial audits are not part of red, blue or purple teaming."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0089",
+          "stem": "What is the difference between static and dynamic application security testing?",
+          "explanation": "Using both gives better coverage: static analysis early in development, dynamic analysis against a running build.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Static analysis examines source code without running it; dynamic analysis tests the application while it is running",
+              "correct": true,
+              "explanation": "Static analysis (SAST) finds flaws in code early; dynamic analysis (DAST) finds problems that only show up at runtime."
+            },
+            {
+              "id": "b",
+              "text": "Static analysis runs only in production; dynamic analysis runs only in development",
+              "correct": false,
+              "explanation": "The difference is whether the code is executed, not where the test runs."
+            },
+            {
+              "id": "c",
+              "text": "Static analysis checks network ports; dynamic analysis checks passwords",
+              "correct": false,
+              "explanation": "Both are application testing methods, not network or password checks."
+            },
+            {
+              "id": "d",
+              "text": "There is no difference; the terms mean the same thing",
+              "correct": false,
+              "explanation": "They are different, complementary techniques."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0090",
+          "stem": "How does a vulnerability scan differ from a penetration test?",
+          "explanation": "Organizations usually scan regularly and run penetration tests periodically or after major changes.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "A scan automatically identifies known weaknesses; a penetration test has authorized testers try to exploit weaknesses to show their real impact",
+              "correct": true,
+              "explanation": "Scans are broad and automated; penetration tests are deeper and show what an attacker could actually achieve."
+            },
+            {
+              "id": "b",
+              "text": "A vulnerability scan always causes outages, while a penetration test never does",
+              "correct": false,
+              "explanation": "Both can affect systems if done carelessly; neither is defined by causing outages."
+            },
+            {
+              "id": "c",
+              "text": "A penetration test needs no authorization because it is done by employees",
+              "correct": false,
+              "explanation": "Every penetration test needs written authorization, whoever performs it."
+            },
+            {
+              "id": "d",
+              "text": "They are the same activity with different names",
+              "correct": false,
+              "explanation": "They differ in depth and method."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0091",
+          "stem": "When is threat modeling most valuable in application development?",
+          "explanation": "Threat modeling asks what could go wrong with a design and what to do about it, and works best as an ongoing practice that starts at design time.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Early, during design, to identify threats and plan mitigations before the code is written, and again when the design changes",
+              "correct": true,
+              "explanation": "Fixing a design flaw on paper is far cheaper than fixing it in production."
+            },
+            {
+              "id": "b",
+              "text": "Only after the application is in production",
+              "correct": false,
+              "explanation": "It can still help then, but waiting misses the cheapest time to fix design problems."
+            },
+            {
+              "id": "c",
+              "text": "Only after a security breach",
+              "correct": false,
+              "explanation": "Threat modeling is meant to prevent breaches, not only to explain them."
+            },
+            {
+              "id": "d",
+              "text": "Never, because testing finds all threats",
+              "correct": false,
+              "explanation": "Testing finds implementation flaws but can miss design-level threats."
+            }
+          ]
+        },
+        {
+          "id": "isc2-cc-0092",
+          "stem": "Before a physical penetration test that includes tailgating and impersonation, what must the testers have?",
+          "explanation": "Physical penetration tests check controls such as badges, guards and staff awareness against phishing, tailgating and impersonation, always within an agreed, written scope.",
+          "draft": true,
+          "options": [
+            {
+              "id": "a",
+              "text": "Written authorization from the organization that defines the scope and rules of engagement",
+              "correct": true,
+              "explanation": "Written authorization makes the test legal and sets what is allowed, where, and when."
+            },
+            {
+              "id": "b",
+              "text": "Nothing, because physical tests do not need permission",
+              "correct": false,
+              "explanation": "Without authorization, entering premises or impersonating staff can be a crime."
+            },
+            {
+              "id": "c",
+              "text": "Only a verbal agreement with the security guard on duty",
+              "correct": false,
+              "explanation": "A guard cannot authorize the test, and a verbal agreement cannot be checked later."
+            },
+            {
+              "id": "d",
+              "text": "Copies of all employees' passwords",
+              "correct": false,
+              "explanation": "Testers do not need employees' passwords, and handing them over would be a serious violation."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

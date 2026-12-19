@@ -1,0 +1,11 @@
+targets:
+  $default:
+    builders:
+      drift_dev:
+        options:
+          databases:
+            app_database: lib/src/data/db/app_database.dart
+          # ISO-8601 text keeps milliseconds; the default (Unix seconds) does not.
+          store_date_time_values_as_text: true
+          # The app uses typed queries; the manager API would only add code.
+          generate_manager: false

@@ -11,15 +11,6 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
-*.db
-
-# CocoaPods
-ios/Pods/
-ios/Podfile.lock
-macos/Pods/
-macos/Podfile.lock
-
-
 
 # IntelliJ related
 *.iml
@@ -36,12 +27,11 @@ macos/Podfile.lock
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
-.flutter-plugins
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
 /build/
-.packages
+/coverage/
 
 # Symbolication related
 app.*.symbols
@@ -53,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Widget Preview related
+.widget_preview/
