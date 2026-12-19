@@ -49,4 +49,24 @@ void main() {
     ]);
     expect(outcomes.values, everyElement(BankSyncOutcome.imported));
   });
+
+  test('the CC bank follows the official 2026 outline', () {
+    // ISC2 CC Certification Exam Outline v01/2026, effective 1 September 2026.
+    final bank = parseBankFile((
+      name: 'isc2-cc.json',
+      content: File('assets/banks/isc2-cc.json').readAsStringSync(),
+    ));
+    expect(bank.topics.map((t) => t.title), [
+      'Security Principles',
+      'Security Governance',
+      'Identity And Access Management (IAM) Concepts',
+      'Networking and Cloud Security Concepts',
+      'Security Operations and Incident Response',
+    ]);
+    // The 67 questions from before the restructuring keep their ids.
+    final ids = bank.questions.map((q) => q.id).toSet();
+    for (var n = 1; n <= 67; n++) {
+      expect(ids, contains('isc2-cc-${n.toString().padLeft(4, '0')}'));
+    }
+  });
 }

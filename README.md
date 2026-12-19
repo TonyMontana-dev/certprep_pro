@@ -17,6 +17,9 @@ tested steps.
 - **Bookmarks**: save any question; questions you miss are added
   automatically.
 - **Progress**: accuracy and answering time per topic.
+- **Your own question banks**: import JSON or Markdown files in Settings →
+  Question banks; the app validates them and shows what they contain first.
+- **Drafts**: questions not yet reviewed by a person are labelled as drafts.
 - **Light, dark or system theme.**
 
 ## Privacy
@@ -33,11 +36,14 @@ tested steps.
 
 | Course | Questions | Topics |
 |---|---|---|
-| ISC2 Certified in Cybersecurity (CC) | 67 | 4 of the 5 exam domains (Security Operations has no questions yet) |
-| CompTIA Security+ | 13 | 5 |
+| ISC2 Certified in Cybersecurity (CC) | 92 (25 drafts) | The 5 domains of the exam outline effective 1 September 2026 |
+| CompTIA Security+ | 13 | 5, from an older exam outline |
 
-Banks are JSON files in `assets/banks/`; see
-[docs/bank-format.md](docs/bank-format.md) to add or edit one.
+Banks are JSON or Markdown files in `assets/banks/`; see
+[docs/bank-format.md](docs/bank-format.md) to add or edit one, and
+`dart run tool/validate_bank.dart <file>` to check one.
+[docs/content/isc2-cc-review.md](docs/content/isc2-cc-review.md) maps every
+CC question to the outline and lists what still needs review or coverage.
 
 ## Development
 

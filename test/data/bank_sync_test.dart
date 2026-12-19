@@ -79,6 +79,43 @@ void main() {
     expect(stats.single.answered, 1);
   });
 
+  test('a question moved to another topic keeps its history', () async {
+    await sync.syncBundled([bankFile(bankJson())]);
+    final progress = DriftProgressRepository(db);
+    final session = await progress.startSession(
+      mode: StudyMode.practice,
+      scope: (courseId: 'demo', topicId: null),
+      plannedQuestions: 1,
+      startedAt: DateTime.utc(2026, 1, 2),
+    );
+    await progress.recordAnswer(
+      sessionId: session,
+      questionId: 'demo-0001',
+      selectedOptionId: 'a',
+      isCorrect: true,
+      answeredAt: DateTime.utc(2026, 1, 2),
+      responseTime: const Duration(seconds: 1),
+    );
+    await DriftBookmarkRepository(db).add('demo-0001', at: DateTime.utc(2026));
+
+    // demo-0001 moves to a brand-new topic; the old topics disappear.
+    await sync.syncBundled([
+      bankFile(
+        bankJson(
+          topics: {
+            'demo.renamed': [questionJson('demo-0001')],
+          },
+        ),
+      ),
+    ]);
+    final stats = await progress.watchTopicStats().first;
+    expect(stats.single.topicId, 'demo.renamed');
+    expect(stats.single.answered, 1);
+    expect(await DriftBookmarkRepository(db).watchBookmarkedIds().first, {
+      'demo-0001',
+    });
+  });
+
   test('removes options a new version dropped', () async {
     await sync.syncBundled([bankFile(bankJson())]);
     final v2 = bankJson(

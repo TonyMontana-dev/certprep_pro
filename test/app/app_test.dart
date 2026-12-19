@@ -157,7 +157,11 @@ void main() {
     await tester.tap(find.text('All topics'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Card 1 of 67'), findsOneWidget);
+    // The deck holds every question of the course.
+    final total = (await db.select(db.questions).get())
+        .where((q) => q.id.startsWith('isc2-cc-'))
+        .length;
+    expect(find.text('Card 1 of $total'), findsOneWidget);
     await tester.tap(find.text('Show answer'));
     await tester.pumpAndSettle();
     expect(find.text('Answer'), findsOneWidget);
@@ -165,7 +169,7 @@ void main() {
 
     await tester.tap(find.byTooltip('Next card'));
     await tester.pumpAndSettle();
-    expect(find.text('Card 2 of 67'), findsOneWidget);
+    expect(find.text('Card 2 of $total'), findsOneWidget);
     expect(find.text('Show answer'), findsOneWidget);
     await unmount(tester);
   });
