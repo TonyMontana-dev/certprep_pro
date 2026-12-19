@@ -16,6 +16,7 @@ dependencies:
   crypto: ^3.0.8           # SHA-256 of bank files, to detect changes
   drift: ^2.36.0           # typed SQLite with migrations
   drift_flutter: ^0.3.1    # opens the drift database on device
+  file_selector: ^1.1.0    # system file picker for importing banks
   flutter_riverpod: ^3.5.0 # state management and dependency injection
   go_router: ^18.2.1       # navigation
   material_ui: ^1.14.0     # Material widgets (moved out of the SDK in 3.47)

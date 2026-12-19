@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../domain/catalog.dart';
 import '../domain/progress.dart';
+import '../features/banks/banks_screen.dart';
 import '../features/bookmarks/bookmarks_screen.dart';
 import '../features/flashcards/flashcards_screen.dart';
 import '../features/home/home_screen.dart';
@@ -20,6 +21,7 @@ abstract final class Routes {
   static const bookmarks = '/bookmarks';
   static const progress = '/progress';
   static const settings = '/settings';
+  static const banks = '/settings/banks';
 
   static String courses(StudyPurpose purpose) => '/${purpose.name}';
 
@@ -103,6 +105,12 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'settings',
             builder: (context, state) => const SettingsScreen(),
+            routes: [
+              GoRoute(
+                path: 'banks',
+                builder: (context, state) => const BanksScreen(),
+              ),
+            ],
           ),
         ],
       ),

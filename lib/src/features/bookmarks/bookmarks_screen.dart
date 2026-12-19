@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../domain/catalog.dart';
 import '../../shared/async_value_view.dart';
+import '../../shared/draft_label.dart';
 import 'bookmark_providers.dart';
 
 class BookmarksScreen extends ConsumerWidget {
@@ -55,6 +56,7 @@ class _BookmarkCard extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (question.isDraft) const DraftLabel(),
             Padding(
               padding: const EdgeInsets.only(right: 8),
               child: Text(question.stem, style: theme.textTheme.titleMedium),

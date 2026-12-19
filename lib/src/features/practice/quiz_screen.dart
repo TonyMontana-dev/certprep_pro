@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../domain/catalog.dart';
 import '../../domain/quiz.dart';
 import '../../shared/async_value_view.dart';
+import '../../shared/draft_label.dart';
 import '../bookmarks/bookmark_providers.dart';
 import '../study/study_providers.dart';
 import 'quiz_controller.dart';
@@ -118,6 +119,7 @@ class _QuizBody extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
+              if (item.question.isDraft) const DraftLabel(),
               Semantics(
                 header: true,
                 child: Text(

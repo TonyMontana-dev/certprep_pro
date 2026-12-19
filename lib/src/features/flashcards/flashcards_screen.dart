@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../app/providers.dart';
 import '../../domain/catalog.dart';
 import '../../shared/async_value_view.dart';
+import '../../shared/draft_label.dart';
 import '../study/study_providers.dart';
 
 final flashcardsProvider = FutureProvider.autoDispose
@@ -87,7 +88,16 @@ class _DeckState extends State<_Deck> {
                     liveRegion: _revealed,
                     child: _revealed
                         ? _Back(question: card)
-                        : Text(card.stem, style: theme.textTheme.titleLarge),
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (card.isDraft) const DraftLabel(),
+                              Text(
+                                card.stem,
+                                style: theme.textTheme.titleLarge,
+                              ),
+                            ],
+                          ),
                   ),
                 ),
               ),

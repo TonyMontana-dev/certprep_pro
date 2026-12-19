@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../app/router.dart';
 import 'theme_mode_controller.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -42,6 +44,20 @@ class SettingsScreen extends ConsumerWidget {
               selected: {mode},
               onSelectionChanged: (selection) =>
                   ref.read(themeModeProvider.notifier).select(selection.single),
+            ),
+            const SizedBox(height: 32),
+            Semantics(
+              header: true,
+              child: Text('Content', style: theme.textTheme.titleMedium),
+            ),
+            const SizedBox(height: 4),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.library_books_outlined),
+              title: const Text('Question banks'),
+              subtitle: const Text('See, import and remove banks'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(Routes.banks),
             ),
             const SizedBox(height: 32),
             Semantics(
